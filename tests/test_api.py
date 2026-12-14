@@ -31,7 +31,10 @@ def test_routes_and_trust_boundary(tmp_path):
                 assert page.status_code == 200 and "dispatch board" in page.text
                 assert page.headers["content-security-policy"].startswith("default-src 'self'")
                 for path in ("/app.js", "/style.css", "/scene.js", "/vendor/three.module.js", "/vendor/three.core.js"):
-                    assert (await web.get(path)).status_code == 200
+                    asset = await web.get(path)
+                    assert asset.status_code == 200
+                    # Browsers refuse a module script served with any other type.
+                    assert not path.endswith(".js") or "javascript" in asset.headers["content-type"]
 
                 for host in ("evil.example", "127.0.0.1.evil.example"):
                     for path in ("/", "/api/traces"):

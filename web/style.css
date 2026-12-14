@@ -47,6 +47,9 @@ h3 { font-size: .95rem; margin: 1rem 0 .35rem; }
 .lede { font-size: 1.12rem; color: var(--muted); max-width: 34rem; }
 .num { margin: 0; font: 400 3.5rem/1 var(--serif); color: var(--act); }
 label { display: block; font-weight: 600; margin-bottom: .35rem; }
+label + .hint { margin: 0 0 .5rem; }
+code { font-family: var(--mono); color: var(--text); white-space: nowrap; }
+.live li.empty { list-style: none; }
 textarea { width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .75rem; resize: vertical; }
 .send-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: .75rem; }
 .hint, .empty, caption { color: var(--muted); font-size: .9rem; }

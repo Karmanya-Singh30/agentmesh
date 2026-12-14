@@ -31,6 +31,7 @@
           <p class="lede">AgentMesh reads your task, picks one of the agents running on this machine, calls it, and writes down what happened.</p>
           <form id="form">
             <label for="task">Describe a task in plain words</label>
+            <p class="hint">With the demo agents, try <code>make this sentence uppercase</code>, or numbers to add: <code>4 9 12</code></p>
             <textarea id="task" name="task" rows="2" maxlength="1000" required></textarea>
             <div class="send-row">
               <span class="venom"><canvas id="venom" aria-hidden="true"></canvas><button type="submit" id="send">Dispatch</button></span>
@@ -61,7 +62,7 @@
           <p class="num" aria-hidden="true">2</p>
           <h2 id="s2-h">The three closest step forward</h2>
           <p>Everyone else drops back. Only these three can be called.</p>
-          <ol id="s2-live" class="live"></ol>
+          <ol id="s2-live" class="live"><li class="empty">Dispatch a task to see its real shortlist.</li></ol>
         </div>
       </section>
 
@@ -70,7 +71,7 @@
           <p class="num" aria-hidden="true">3</p>
           <h2 id="s3-h">Their track record weighs in</h2>
           <p>Each one's past successes and failures give a random draw, multiplied by its match score. The highest wins. Taller pillar, better record.</p>
-          <ol id="s3-live" class="live"></ol>
+          <ol id="s3-live" class="live"><li class="empty">Dispatch a task to see their real records.</li></ol>
         </div>
       </section>
 
