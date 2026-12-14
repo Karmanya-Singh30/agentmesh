@@ -1,4 +1,4 @@
-"""Route a plain-language task to a registered agent and learn from the outcome."""
+"""Route a plain-language task to the closest registered agent and record the outcome."""
 
 from datetime import datetime, timezone
 
@@ -11,11 +11,11 @@ from .trust import TOP_K, TrustAware
 
 
 class Router:
-    def __init__(self, registry: Registry, seed: int = 0):
+    def __init__(self, registry: Registry):
         self.registry = registry
-        self._trust = TrustAware(seed)
+        self._trust = TrustAware(0)  # keeps each agent's record; it does not choose (docs/report.md)
         self._ranked_entries, self._ranker = None, None
-        # Reliability is not stored: it is rebuilt by replaying the traces. The RNG restarts from the seed.
+        # Reliability is not stored: it is rebuilt by replaying the traces.
         for trace in registry.traces():
             self._trust.update(trace["agent_id"], trace["success"])
 
@@ -34,7 +34,7 @@ class Router:
              "reliability": self._trust.reliability(c.agent.id)}  # as it was when choosing
             for c in candidates
         ]
-        chosen = by_id[self._trust.choose(task, candidates)]
+        chosen = candidates[0].agent  # best match: it beat the trust-aware draw in every benchmark scenario
         result = await self.registry.call(chosen, task, http)
         trace = {
             "task": task,

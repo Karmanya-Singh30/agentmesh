@@ -21,9 +21,12 @@ def main(argv=None):
     if args.paired:
         rows = paired(data, RANKERS[ROUTING_RANKER](data.agents), STRATEGIES, args.seeds)
         print(f"seeds={args.seeds}  trust-aware minus top1, task success, seed by seed")
-        print(f"{'scenario':<12} {'mean diff':>9} {'std err':>8} {'seeds lower':>12}   right capability: trust-aware / top1")
-        for scenario, (diff, error, lower, trust_right, top_right) in rows.items():
-            print(f"{scenario:<12} {diff:>+9.3f} {error:>8.3f} {lower:>9}/{args.seeds:<2}   {trust_right:.3f} / {top_right:.3f}")
+        print(f"{'scenario':<12} {'mean diff':>9} {'std err':>8} {'seeds lower':>12}   "
+              "right capability: trust-aware / top1 / random-top3   call success: trust-aware / top1")
+        for scenario, (diff, error, lower, right, called) in rows.items():
+            print(f"{scenario:<12} {diff:>+9.3f} {error:>8.3f} {lower:>9}/{args.seeds:<2}   "
+                  f"{right['trust-aware']:.3f} / {right['top1']:.3f} / {right['random-top3']:.3f}   "
+                  f"{called['trust-aware']:.3f} / {called['top1']:.3f}")
         return
     found, routing = run(data, RANKERS, ROUTING_RANKER, STRATEGIES, args.seeds)
     capabilities = len(set(data.capability.values()))

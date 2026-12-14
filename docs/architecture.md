@@ -3,9 +3,9 @@
 ## Flow
 
 ```
-task -> SemanticRanker -> top 3 -> TrustAware picks one -> Registry.call -> A2A or MCP adapter
-                                        ^                                        |
-                                        +------- success/failure, saved as a trace
+task -> SemanticRanker -> top 3 -> closest match -> Registry.call -> A2A or MCP adapter
+                                                          |
+                        TrustAware record <- success/failure, saved as a trace
 ```
 
 ## Modules (`src/agentmesh/`)
@@ -16,7 +16,7 @@ task -> SemanticRanker -> top 3 -> TrustAware picks one -> Registry.call -> A2A 
 | `adapters/a2a.py` | Fetches A2A agent cards and calls agents |
 | `adapters/mcp.py` | Lists MCP tools and calls them over streamable HTTP |
 | `discovery.py` | Cosine similarity of local embeddings (name, description, A2A skills) |
-| `trust.py` | The selection policy |
+| `trust.py` | Each agent's record, and the trust-aware policy the benchmark tests |
 | `router.py` | Ties discovery, policy, call and trace together |
 | `api.py`, `demo.py` | FastAPI app and the one-command demo; the page is in `web/` |
 | `bench/` | Harness, rankers and strategies |
@@ -24,13 +24,13 @@ task -> SemanticRanker -> top 3 -> TrustAware picks one -> Registry.call -> A2A 
 
 ## Routing policy
 
-- Candidates: the 3 agents with the highest cosine score.
+- Candidates: the 3 agents with the highest cosine score. The router calls the first. The record below does not change the choice, so a failing best match keeps being called.
 - Each agent has a Beta record, starting at Beta(1,1).
-- Utility = cosine score (floored at 0) x a random sample from the agent's Beta record. The highest wins.
+- Benchmark only (`trust-aware`): utility = cosine score (floored at 0) x a random sample from the agent's Beta record. The highest wins.
 - Each outcome first discounts all agents' evidence by 0.99, then adds the success or failure.
 - Latency is not part of the policy.
 - Feedback is whether the call succeeded, not whether the answer was right.
-- Reliability is rebuilt from the saved traces on restart. The random generator restarts from its seed.
+- Reliability is rebuilt from the saved traces on restart.
 
 ## API
 

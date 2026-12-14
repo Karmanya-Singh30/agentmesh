@@ -89,7 +89,9 @@ Trust-aware minus `top1`, task success, compared seed by seed:
 
 ## Why it loses
 
-The measurement (10 and 30 seeds, the `--paired` command above): the trust-aware router picks an agent with the right capability about 0.63 to 0.65 of the time, against 0.79 for `top1`. Its calls succeed as often or more often (equal in `clean`), which does not make up the difference. The call-success comparison and the `random-top3` capability comparison below came from a one-off script that is not in the repo.
+The measurement (10 and 30 seeds, the `--paired` command above): the trust-aware router picks an agent with the right capability about 0.63 to 0.65 of the time, against 0.79 for `top1`. Its calls succeed as often or more often (equal in `clean`), which does not make up the difference. The same command prints call success and the `random-top3` right-capability share.
+
+Because of this result the live router calls the `top1` choice. `trust-aware` is still benchmarked, unchanged.
 
 The explanation below is **inference**. No ablation was run.
 
@@ -101,9 +103,9 @@ The policy does learn something: it is above `random-top3` everywhere, and in `f
 
 ## An example from the demo
 
-Task: "add up 3 and 4 and 5". Discovery ranked `sum-agent` first (score 0.647). The router chose `mock-mcp.word_count` (0.604), which replied `7`, the number of words. The call did not fail, so it counted as a success and that agent's reliability rose from 50% to 67%.
+Task: "add up 3 and 4 and 5". Discovery ranked `sum-agent` first (score 0.647). The trust-aware router, live at the time, chose `mock-mcp.word_count` (0.604), which replied `7`, the number of words. The call did not fail, so it counted as a success and that agent's reliability rose from 50% to 67%.
 
-The mock `sum-agent` only accepts whitespace-separated integers, so it would have failed on this wording too. The point stands: the router rewards a reply, not a correct answer.
+The mock `sum-agent` then accepted only bare integers, so it would have failed on this wording too. It now reads sentences, and the live router calls the closest match. The point about `trust-aware` stands: it rewards a reply, not a correct answer.
 
 ## Limitations
 
@@ -117,6 +119,7 @@ The mock `sum-agent` only accepts whitespace-separated integers, so it would hav
 
 **Code**
 - Success means the call succeeded, not that the answer was right.
+- The live router has no failover: a failing best match keeps being called.
 - There is no way to remove an agent. An agent that moves to a new URL cannot re-register under its name, and MCP tools a server drops stay registered.
 - A2A calls have no overall deadline. Reply size is not capped for A2A; for MCP the text is cut only after the body is read.
 - Traces are loaded in full at startup and on each read.

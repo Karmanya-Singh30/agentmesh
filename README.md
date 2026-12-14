@@ -1,14 +1,14 @@
 # agentmesh
 
-A small local agent mesh: a registry for A2A agents and MCP tools, semantic discovery, a router that tries to learn which agent is reliable, a benchmark, and a dashboard. A portfolio project, with no claim of novelty.
+A small local agent mesh: a registry for A2A agents and MCP tools, semantic discovery, a router, a benchmark, and a dashboard. A portfolio project, with no claim of novelty.
 
-**Headline result: the trust-aware router does worse than plain semantic ranking.** Over 10 seeds its mean task success is lower in all 7 simulated scenarios, though the `flaky` gap is too small to call. It does beat picking at random from the top 3. See [the report](docs/report.md).
+**Headline result: the trust-aware router does worse than plain semantic ranking.** Over 10 seeds its mean task success is lower in all 7 simulated scenarios, though the `flaky` gap is too small to call. It does beat picking at random from the top 3, so the router here picks the closest match. See [the report](docs/report.md).
 
 ## What is in it
 
 - **Registry** (SQLite) for A2A agents and MCP tools that take one string argument. Loopback URLs only.
 - **Discovery** with a local embedding model (`BAAI/bge-small-en-v1.5`, via fastembed).
-- **Router**: top 3 by cosine similarity, then score times a Thompson sample of each agent's success record.
+- **Router**: calls the closest of the top 3 by cosine similarity and records each agent's success. The trust-aware policy (score times a Thompson sample of that record) stays in the benchmark.
 - **Benchmark**: simulated agents with fault profiles, deterministic per seed.
 - **Demo**: mock agents, a mock MCP server and a web dashboard on `127.0.0.1`.
 
@@ -34,7 +34,7 @@ uv run python -m agentmesh.demo
 
 Open http://127.0.0.1:8000/ and type a task. Use `--port N` for another port; Ctrl+C stops. Each run starts with an empty database.
 
-The agents are toys: upper-case, add whitespace-separated integers, count words, reverse text. The router can pick the wrong one, and "success" only means the call did not fail ([example](docs/report.md#an-example-from-the-demo)).
+The agents are toys: upper-case, add the integers in a sentence, count words, reverse text. A close match can still be the wrong agent, and "success" only means the call did not fail ([example](docs/report.md#an-example-from-the-demo)).
 
 ## Benchmark
 

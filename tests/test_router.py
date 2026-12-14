@@ -103,3 +103,18 @@ def test_query_cache_is_bounded(monkeypatch):
     for query in ("one", "two", "three"):
         ranker.rank(query)
     assert list(ranker._queries) == ["two", "three"]
+
+
+def test_best_match_is_called_and_the_adder_reads_sentences(tmp_path):
+    async def run():
+        async with client() as http:
+            registry = Registry(tmp_path / "mesh.db")
+            router = Router(registry)
+            adder = await registry.register(SUM, http)
+            await registry.register(UPPER, http)
+            for task in ("4 9 12", "add up 4, 9 and 12") * 3:  # repeated: the choice must not drift
+                trace = await router.route(task, http)
+                assert (trace["agent_id"], trace["reply"]) == (adder.id, "25")
+            registry.close()
+
+    asyncio.run(run())

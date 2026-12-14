@@ -31,7 +31,7 @@
           <p class="lede">AgentMesh reads your task, picks one of the agents running on this machine, calls it, and writes down what happened.</p>
           <form id="form">
             <label for="task">Describe a task in plain words</label>
-            <p class="hint">Try <code>make this sentence uppercase</code> or <code>4 9 12</code> (the adder reads bare numbers only). The draw can still pick a different agent.</p>
+            <p class="hint">Try <code>make this sentence uppercase</code> or <code>add up 4, 9 and 12</code>.</p>
             <textarea id="task" name="task" rows="2" maxlength="1000" required></textarea>
             <div class="send-row">
               <button type="submit" id="send">Dispatch</button>
@@ -69,8 +69,8 @@
       <section class="step" id="step-3" aria-labelledby="s3-h">
         <div class="panel">
           <p class="num" aria-hidden="true">3</p>
-          <h2 id="s3-h">Their track record weighs in</h2>
-          <p>Each one's past successes and failures give a random draw, multiplied by its match score. The highest wins. Taller pillar, better record.</p>
+          <h2 id="s3-h">Their track record is shown</h2>
+          <p>Taller pillar, better record. The record does not pick the winner: the closest match does, because that did better in the benchmark below.</p>
           <ol id="s3-live" class="live"><li class="empty">Dispatch a task to see their real records.</li></ol>
         </div>
       </section>

@@ -1,5 +1,6 @@
 """Two deterministic mock A2A agents (JSON-RPC binding): upper-case text and sum integers."""
 
+import re
 from collections.abc import Callable
 
 from a2a.helpers import new_text_message
@@ -63,7 +64,15 @@ def build_sum_agent(url: str = "http://sum.test/") -> tuple[AgentCard, Starlette
     skill = AgentSkill(
         id="sum-integers",
         name="Sum integers",
-        description="Adds whitespace-separated integers.",
+        description="Adds up the integers in the text.",
         tags=["math"],
     )
-    return _build("sum-agent", url, skill, lambda text: str(sum(map(int, text.split()))))
+    return _build("sum-agent", url, skill, _sum)
+
+
+def _sum(text: str) -> str:
+    # shortcut: whole numbers only ("3.5" reads as 3 and 5); parse decimals if a task needs them.
+    numbers = re.findall(r"-?\d+", text)
+    if not numbers:
+        raise ValueError(f"no integers in {text!r}")  # an empty sum would pass as a success
+    return str(sum(map(int, numbers)))
