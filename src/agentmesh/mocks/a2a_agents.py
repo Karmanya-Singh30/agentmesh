@@ -64,7 +64,7 @@ def build_sum_agent(url: str = "http://sum.test/") -> tuple[AgentCard, Starlette
     skill = AgentSkill(
         id="sum-integers",
         name="Sum integers",
-        description="Adds up the integers in the text.",
+        description="Adds up numbers such as 2 5 8.",
         tags=["math"],
     )
     return _build("sum-agent", url, skill, _sum)
