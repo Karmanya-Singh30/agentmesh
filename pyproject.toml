@@ -1,0 +1,18 @@
+[project]
+name = "agentmesh"
+version = "0.1.0"
+description = "Agent interoperability: registry, discovery, A2A/MCP adapters, trust-aware router"
+requires-python = ">=3.12"
+dependencies = [
+    "a2a-sdk[http-server]==1.4.1",
+    "mcp==2.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
