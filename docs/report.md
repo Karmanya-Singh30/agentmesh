@@ -73,7 +73,7 @@ Latency is modelled, not measured.
 
 ### Checks outside the CLI
 
-These came from throwaway scripts that are not in the repo, so you cannot reproduce them from here with one command.
+Reproduce them with `uv run python -m agentmesh.bench --paired --seeds 10` (or `30`). The 10-seed column below is the difference of the rounded figures in the table above, so it can differ from the script's output by 0.001.
 
 Trust-aware minus `top1`, task success, compared seed by seed:
 
@@ -89,7 +89,7 @@ Trust-aware minus `top1`, task success, compared seed by seed:
 
 ## Why it loses
 
-The measurement (10 seeds, diagnostic script): the trust-aware router picks an agent with the right capability about 0.63 to 0.65 of the time, against 0.79 for `top1`. Its calls succeed as often or more often (equal in `clean`), which does not make up the difference.
+The measurement (10 and 30 seeds, the `--paired` command above): the trust-aware router picks an agent with the right capability about 0.63 to 0.65 of the time, against 0.79 for `top1`. Its calls succeed as often or more often (equal in `clean`), which does not make up the difference. The call-success comparison and the `random-top3` capability comparison below came from a one-off script that is not in the repo.
 
 The explanation below is **inference**. No ablation was run.
 

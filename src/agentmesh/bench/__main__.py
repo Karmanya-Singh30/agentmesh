@@ -3,19 +3,28 @@
 import argparse
 import time
 
-from .harness import load, run
+from .harness import load, paired, run
 from .plugins import RANKERS, ROUTING_RANKER, STRATEGIES
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="agentmesh.bench")
     parser.add_argument("--seeds", type=int, default=10)
+    parser.add_argument("--paired", action="store_true",
+                        help="only the report's seed-by-seed trust-aware minus top1 comparison")
     args = parser.parse_args(argv)
     if args.seeds < 1:
         parser.error("--seeds must be at least 1")
 
     start = time.perf_counter()
     data = load()
+    if args.paired:
+        rows = paired(data, RANKERS[ROUTING_RANKER](data.agents), STRATEGIES, args.seeds)
+        print(f"seeds={args.seeds}  trust-aware minus top1, task success, seed by seed")
+        print(f"{'scenario':<12} {'mean diff':>9} {'std err':>8} {'seeds lower':>12}   right capability: trust-aware / top1")
+        for scenario, (diff, error, lower, trust_right, top_right) in rows.items():
+            print(f"{scenario:<12} {diff:>+9.3f} {error:>8.3f} {lower:>9}/{args.seeds:<2}   {trust_right:.3f} / {top_right:.3f}")
+        return
     found, routing = run(data, RANKERS, ROUTING_RANKER, STRATEGIES, args.seeds)
     capabilities = len(set(data.capability.values()))
     print(f"seeds={args.seeds} steps_per_seed={data.steps} agents={len(data.agents)} "

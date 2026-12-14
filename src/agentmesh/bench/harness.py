@@ -213,3 +213,27 @@ def run(data, rankers: dict[str, RankerFactory], routing_ranker: str,
                 mean_std([statistics.mean(t[3] for t in trace) for trace in traces]),
             )
     return found, routing
+
+
+def paired(data, ranker: Ranker, strategies: dict[str, StrategyFactory], seeds: int):
+    """scenario -> (mean diff, standard error, seeds lower, trust-aware right-capability, top1 right-capability).
+
+    The diff is trust-aware minus top1 task success on the same seed.
+    """
+    ranked = [rank_all(data, ranker, s) for s in range(seeds)]
+    label = {q["text"]: q["capability"] for q in data.queries}
+    rows = {}
+    for scenario in data.scenarios:
+        ok, right = {}, {}
+        for name in ("trust-aware", "top1"):
+            ok[name], right[name] = [], []
+            for seed in range(seeds):
+                trace = run_once(data, ranked[seed], seed, scenario, strategies[name])
+                stream = query_stream(data, seed, scenario)
+                ok[name].append(statistics.mean(t[4] for t in trace))
+                right[name].append(statistics.mean(data.capability[t[0]] == label[q["text"]] for t, q in zip(trace, stream)))
+        diffs = [a - b for a, b in zip(ok["trust-aware"], ok["top1"])]
+        mean, std = mean_std(diffs)
+        rows[scenario] = (mean, std / seeds ** 0.5, sum(d < 0 for d in diffs),
+                          statistics.mean(right["trust-aware"]), statistics.mean(right["top1"]))
+    return rows
