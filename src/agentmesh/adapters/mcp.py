@@ -10,16 +10,16 @@ from mcp.client.client import Client
 from mcp.client.streamable_http import streamable_http_client
 
 from agentmesh.registry import (
+    DEADLINE,
     MAX_DESCRIPTION,
+    MAX_NAME,
+    MAX_RESULT,
     CallResult,
     Entry,
     RegistrationError,
     require_local_url,
 )
 
-DEADLINE = 30.0  # seconds, covers connect, handshake and the request
-MAX_RESULT = 20_000  # characters
-MAX_NAME = 200
 MAX_PAGES = 10  # tools/list pages
 
 

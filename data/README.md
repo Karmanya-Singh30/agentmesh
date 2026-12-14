@@ -37,7 +37,7 @@ Run: `uv run python -m agentmesh.bench --seeds 10`
 
 ## Whether trust-aware routing loses anywhere
 
-**Not guaranteed. It is measured at T5.** Profiles change with time, so a router's choices never change outcomes, and no scenario here is known to make a history router lose for a reason specific to that scenario. None was tuned against a particular router.
+Measured result: trust-aware loses to `top1` in these scenarios; see [the report](../docs/report.md). Profiles change with time, so a router's choices never change outcomes, and no scenario here is known to make a history router lose for a reason specific to that scenario. None was tuned against a particular router.
 
 Readings before T5, with a reference router (greedy on a decayed success score, alpha 0.2, top 3; no relevance weighting), 10 seeds, task success:
 

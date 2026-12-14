@@ -2,7 +2,7 @@
 
 A small local agent mesh: a registry for A2A agents and MCP tools, semantic discovery, a router that tries to learn which agent is reliable, a benchmark, and a dashboard. A portfolio project, with no claim of novelty.
 
-**Headline result: the trust-aware router does worse than plain semantic ranking.** Its mean task success is lower in all 7 simulated scenarios (at 10 seeds, `flaky` is a tie). It does beat picking at random from the top 3. See [the report](docs/report.md).
+**Headline result: the trust-aware router does worse than plain semantic ranking.** Over 10 seeds its mean task success is lower in all 7 simulated scenarios, though the `flaky` gap is too small to call. It does beat picking at random from the top 3. See [the report](docs/report.md).
 
 ## What is in it
 

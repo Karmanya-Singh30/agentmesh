@@ -122,4 +122,4 @@ The mock `sum-agent` only accepts whitespace-separated integers, so it would hav
 - Traces are loaded in full at startup and on each read.
 - The model reads at most 512 tokens, so long agent cards are truncated.
 - Concurrent routing was not tested. The server stalls while the model loads.
-- The demo needs a source checkout; `web/` is not packaged.
+- The demo and benchmark need a source checkout; `web/` and `data/` are not packaged.

@@ -3,11 +3,12 @@ import json
 
 import httpx
 import pytest
-from a2a.types import AgentCard
+from a2a.types import AgentCard, AgentSkill
 from google.protobuf import json_format
 
-from agentmesh.mocks.a2a_agents import build_sum_agent, build_upper_agent
-from agentmesh.registry import RegistrationError, Registry
+from agentmesh.adapters import a2a
+from agentmesh.mocks.a2a_agents import _build, build_sum_agent, build_upper_agent
+from agentmesh.registry import MAX_RESULT, RegistrationError, Registry
 
 UPPER = "http://127.0.0.1:8001/"
 SUM = "http://127.0.0.1:8002/"
@@ -162,3 +163,36 @@ def test_call_outcomes(registry, handler, expected):
             return await registry.call(entry, "x", http)
 
     assert asyncio.run(run()).success is expected
+
+
+def _agent(reply):
+    return lambda url: _build("odd-agent", url, AgentSkill(id="odd", name="Odd", description="Odd.", tags=["x"]), reply)
+
+
+def test_a2a_reply_is_capped_and_traces_are_limited(registry):
+    async def run():
+        async with client(other_build=_agent(lambda text: "A" * (MAX_RESULT + 1))) as http:
+            entry = await registry.register(OTHER, http)
+            result = await registry.call(entry, "hi", http)
+            assert result.success and len(result.text) == MAX_RESULT
+        for i in range(3):
+            registry.add_trace({"i": i})
+        assert registry.traces(2) == [{"i": 1}, {"i": 2}]
+
+    asyncio.run(run())
+
+
+def test_a2a_call_has_an_overall_deadline(registry, monkeypatch):
+    async def run():
+        async with client() as http:
+            entry = await registry.register(UPPER, http)
+
+        async def stall(request):
+            await asyncio.sleep(5)
+
+        monkeypatch.setattr(a2a, "DEADLINE", 0.05)
+        async with httpx.AsyncClient(transport=httpx.MockTransport(stall)) as http:
+            result = await registry.call(entry, "hi", http)
+        assert not result.success and "TimeoutError" in result.text and result.latency_ms < 2000
+
+    asyncio.run(run())

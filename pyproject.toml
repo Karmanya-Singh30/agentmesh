@@ -8,7 +8,9 @@ dependencies = [
     "a2a-sdk[http-server]==1.4.1",
     "fastapi==0.168.1",
     "fastembed==0.10.0",
+    "httpx2==2.18.1",
     "mcp==2.3.0",
+    "protobuf==7.37.0",
     "uvicorn==0.57.0",
 ]
 

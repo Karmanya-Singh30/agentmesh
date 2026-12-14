@@ -49,7 +49,7 @@ def create_app(router: Router, http: httpx.AsyncClient) -> FastAPI:
     @app.get("/api/traces")
     async def traces():
         """The latest traces, oldest first."""
-        return router.traces()[-MAX_TRACES:]
+        return router.traces(MAX_TRACES)
 
     @app.post("/api/tasks")
     async def submit(request: Request):

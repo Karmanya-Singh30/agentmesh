@@ -13,6 +13,9 @@ from google.protobuf import json_format
 
 ALLOWED_HOSTS = {"localhost", "127.0.0.1", "::1"}
 MAX_DESCRIPTION = 2000
+MAX_NAME = 200
+MAX_RESULT = 20_000  # characters of a reply
+DEADLINE = 30.0  # seconds for one whole call
 
 
 class RegistrationError(ValueError):
@@ -71,6 +74,8 @@ class Registry:
         require_local_url(url)
         if not name.strip() or not description.strip():
             raise RegistrationError("card needs a name and a description")
+        if len(name) > MAX_NAME:
+            raise RegistrationError(f"name over {MAX_NAME} characters")
         if len(description) > MAX_DESCRIPTION:
             raise RegistrationError(f"description over {MAX_DESCRIPTION} characters")
         now = datetime.now(timezone.utc).isoformat()
@@ -95,8 +100,10 @@ class Registry:
         with self._db:
             self._db.execute("INSERT INTO traces (trace) VALUES (?)", (json.dumps(trace),))
 
-    def traces(self) -> list[dict]:
-        return [json.loads(row[0]) for row in self._db.execute("SELECT trace FROM traces ORDER BY seq")]
+    def traces(self, limit: int = -1) -> list[dict]:
+        """The latest `limit` traces (all if negative), oldest first."""
+        rows = self._db.execute("SELECT trace FROM traces ORDER BY seq DESC LIMIT ?", (limit,)).fetchall()
+        return [json.loads(row[0]) for row in reversed(rows)]
 
     async def register(self, base_url: str, http: httpx.AsyncClient) -> Entry:
         """Fetch an A2A agent's card from base_url and store it."""

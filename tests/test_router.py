@@ -85,3 +85,11 @@ def test_route_record_fail_and_reopen(tmp_path):
             reopened.close()
 
     asyncio.run(run())
+
+
+def test_choice_follows_the_evidence():
+    candidates = [Candidate(AgentCard(i, i, i), 0.8) for i in ("a", "b")]
+    trust = TrustAware(0)
+    for _ in range(20):
+        trust.update("a", False)
+    assert sum(trust.choose("q", candidates) == "b" for _ in range(100)) > 90

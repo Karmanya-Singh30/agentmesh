@@ -2,13 +2,21 @@
 
 from time import perf_counter
 
+import anyio
 import httpx
 from a2a.client import A2ACardResolver, ClientConfig, create_client
 from a2a.helpers import get_message_text, get_stream_response_text, new_text_message
 from a2a.types import AgentCard, Role, SendMessageRequest, TaskState
 from google.protobuf import json_format
 
-from agentmesh.registry import CallResult, Entry, RegistrationError, require_local_url
+from agentmesh.registry import (
+    DEADLINE,
+    MAX_RESULT,
+    CallResult,
+    Entry,
+    RegistrationError,
+    require_local_url,
+)
 
 
 def _check_card(card: AgentCard) -> None:
@@ -33,7 +41,8 @@ async def call(entry: Entry, text: str, http: httpx.AsyncClient) -> CallResult:
         _check_card(card)
         client = await create_client(card, ClientConfig(streaming=False, httpx_client=http))
         request = SendMessageRequest(message=new_text_message(text, role=Role.ROLE_USER))
-        [response] = [r async for r in client.send_message(request)]
+        with anyio.fail_after(DEADLINE):
+            [response] = [r async for r in client.send_message(request)]
         success, reply = True, get_stream_response_text(response)
         if response.HasField("task"):
             status = response.task.status
@@ -42,4 +51,4 @@ async def call(entry: Entry, text: str, http: httpx.AsyncClient) -> CallResult:
             reply = reply or get_message_text(status.message)
     except Exception as error:  # trust boundary: whatever the agent does is a failed call
         success, reply = False, f"{type(error).__name__}: {error}"
-    return CallResult(success, reply, (perf_counter() - start) * 1000)
+    return CallResult(success, reply[:MAX_RESULT], (perf_counter() - start) * 1000)

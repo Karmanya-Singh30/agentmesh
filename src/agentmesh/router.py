@@ -50,9 +50,9 @@ class Router:
         self._trust.update(chosen.id, result.success)
         return trace
 
-    def traces(self) -> list[dict]:
-        """All traces, oldest first."""
-        return self.registry.traces()
+    def traces(self, limit: int = -1) -> list[dict]:
+        """The latest `limit` traces (all if negative), oldest first."""
+        return self.registry.traces(limit)
 
     def reliability(self) -> dict[str, float]:
         """agent id -> alpha / (alpha + beta) for every registered agent."""
