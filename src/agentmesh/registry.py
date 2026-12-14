@@ -1,0 +1,105 @@
+"""SQLite agent registry. Agents are untrusted: loopback URLs only, no overwrite by name."""
+
+import sqlite3
+import uuid
+from dataclasses import astuple, dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import httpx
+from google.protobuf import json_format
+
+ALLOWED_HOSTS = {"localhost", "127.0.0.1", "::1"}
+MAX_DESCRIPTION = 2000
+
+
+class RegistrationError(ValueError):
+    """The agent was refused."""
+
+
+@dataclass(frozen=True)
+class Entry:
+    id: str
+    protocol: str
+    name: str
+    description: str
+    url: str
+    card_json: str
+    registered_at: str
+
+
+@dataclass(frozen=True)
+class CallResult:
+    success: bool
+    text: str
+    latency_ms: float
+
+
+def require_local_url(url: str) -> None:
+    # Both parsers must agree: urlsplit is the rule, httpx is what actually connects.
+    try:
+        parts = urlsplit(url)
+        ok = (
+            parts.scheme in ("http", "https")
+            and parts.hostname in ALLOWED_HOSTS
+            and httpx.URL(url).host in ALLOWED_HOSTS
+        )
+    except (ValueError, httpx.InvalidURL):
+        ok = False
+    if not ok:
+        raise RegistrationError(f"not a localhost http(s) URL: {url!r}")
+
+
+class Registry:
+    def __init__(self, db_path: str | Path) -> None:
+        self._db = sqlite3.connect(db_path)
+        with self._db:
+            self._db.execute(
+                "CREATE TABLE IF NOT EXISTS agents (id TEXT PRIMARY KEY, protocol TEXT NOT NULL,"
+                " name TEXT NOT NULL UNIQUE, description TEXT NOT NULL, url TEXT NOT NULL,"
+                " card_json TEXT NOT NULL, registered_at TEXT NOT NULL)"
+            )
+
+    def close(self) -> None:
+        self._db.close()
+
+    def add(self, protocol: str, url: str, name: str, description: str, card_json: str) -> Entry:
+        """Store an already fetched card. Same name and URL refreshes it and keeps the id."""
+        require_local_url(url)
+        if not name.strip() or not description.strip():
+            raise RegistrationError("card needs a name and a description")
+        if len(description) > MAX_DESCRIPTION:
+            raise RegistrationError(f"description over {MAX_DESCRIPTION} characters")
+        now = datetime.now(timezone.utc).isoformat()
+        new = Entry(uuid.uuid4().hex, protocol, name, description, url, card_json, now)
+        with self._db:
+            changed = self._db.execute(
+                "INSERT INTO agents VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(name) DO UPDATE SET"
+                " protocol = excluded.protocol, description = excluded.description,"
+                " card_json = excluded.card_json, registered_at = excluded.registered_at"
+                " WHERE url = excluded.url",
+                astuple(new),
+            ).rowcount
+        if not changed:
+            raise RegistrationError(f"name {name!r} is already registered from a different URL")
+        return Entry(*self._db.execute("SELECT * FROM agents WHERE name = ?", (name,)).fetchone())
+
+    def entries(self) -> list[Entry]:
+        rows = self._db.execute("SELECT * FROM agents ORDER BY registered_at, name")
+        return [Entry(*row) for row in rows]
+
+    async def register(self, base_url: str, http: httpx.AsyncClient) -> Entry:
+        """Fetch an A2A agent's card from base_url and store it."""
+        from agentmesh.adapters import a2a  # here to avoid an import cycle
+
+        card = await a2a.fetch_card(base_url, http)
+        card_json = json_format.MessageToJson(card)
+        return self.add("a2a", base_url, card.name, card.description, card_json)
+
+    async def call(self, entry: Entry, text: str, http: httpx.AsyncClient) -> CallResult:
+        if entry.protocol != "a2a":
+            return CallResult(False, f"unsupported protocol: {entry.protocol}", 0.0)
+        from agentmesh.adapters import a2a
+
+        return await a2a.call(entry, text, http)
