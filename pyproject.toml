@@ -3,6 +3,7 @@ name = "agentmesh"
 version = "0.1.0"
 description = "Agent interoperability: registry, discovery, A2A/MCP adapters, trust-aware router"
 requires-python = ">=3.12"
+license = "MIT"
 dependencies = [
     "a2a-sdk[http-server]==1.4.1",
     "fastapi==0.168.1",

@@ -6,7 +6,7 @@
 - `queries.jsonl`: 120 user-style queries, 12 per capability, hand-written for this benchmark (synthetic, not collected from users).
 - `scenarios.json`: steps per seed (1200, about 40 calls per agent if traffic were even), fault profiles, scenarios.
 
-Run: `UV_CACHE_DIR=D:/Dev/uv-cache uv run python -m agentmesh.bench --seeds 10`
+Run: `uv run python -m agentmesh.bench --seeds 10`
 
 ## Model
 

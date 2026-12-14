@@ -1,6 +1,6 @@
 """Trust-aware selection: semantic score times a Thompson sample of each agent's decayed success record.
 
-The constants are pre-registered (.ceo/agentmesh-ledger.md); do not tune them against benchmark results.
+The constants were fixed before the first run; do not tune them against benchmark results.
 """
 
 import random
