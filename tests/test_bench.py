@@ -56,9 +56,13 @@ def test_oracle_picks_the_best_true_p_at_every_step(scenario):
     assert [DATA.capability[t[0]] for t in run_once(DATA, ranked, 0, scenario, None)] == labels
 
 
+@pytest.fixture(scope="module")
+def routing():
+    return run(DATA, RANKERS, ROUTING_RANKER, STRATEGIES, seeds=3)[1]
+
+
 @pytest.mark.parametrize("scenario", DATA.scenarios)
-def test_oracle_is_at_least_as_good(scenario):
-    _, routing = run(DATA, RANKERS, ROUTING_RANKER, STRATEGIES, seeds=3)
+def test_oracle_is_at_least_as_good(routing, scenario):
     rows = {name: success for name, ((success, _), _) in routing[scenario].items()}
     assert all(rows["oracle"] >= value for value in rows.values())
 
