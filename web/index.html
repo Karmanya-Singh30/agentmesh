@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentMesh dispatch board</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>AgentMesh <span>dispatch board</span></h1>
+    <p>Local agents, scored by meaning and by track record.</p>
+  </header>
+  <main>
+    <div class="column">
+      <section aria-labelledby="dispatch-h">
+        <h2 id="dispatch-h">New task</h2>
+        <form id="form">
+          <label for="task">Describe the task in plain language</label>
+          <textarea id="task" name="task" rows="3" maxlength="1000" required></textarea>
+          <p class="hint"><span id="count">0</span>/1000 &middot; Ctrl+Enter sends</p>
+          <button type="submit" id="send">Dispatch</button>
+        </form>
+        <p id="status" role="status"></p>
+        <p id="error" role="alert"></p>
+      </section>
+      <section aria-labelledby="result-h">
+        <h2 id="result-h">Latest dispatch</h2>
+        <div id="result" aria-live="polite"><p class="empty">Nothing dispatched yet.</p></div>
+      </section>
+    </div>
+    <div class="column">
+      <section aria-labelledby="agents-h">
+        <h2 id="agents-h">Registered agents</h2>
+        <ul id="agents" class="rows"></ul>
+        <p id="agents-note" class="empty">Loading agents.</p>
+      </section>
+      <section aria-labelledby="traces-h">
+        <h2 id="traces-h">Task log</h2>
+        <ol id="traces" class="rows" reversed></ol>
+        <p id="traces-note" class="empty">Loading the log.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

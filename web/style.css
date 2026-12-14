@@ -1,0 +1,55 @@
+/* A paper dispatch board: ruled slips, ink, one signal colour. System fonts only. */
+:root {
+  --paper: #efe8d8; --slip: #fbf7ec; --ink: #1c2321; --faded: #55605b;
+  --signal: #b23a12; --ok: #1f6b45;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 1rem; color: var(--ink); background: var(--paper);
+  font: 1rem/1.5 Georgia, "Times New Roman", serif;
+  overflow-wrap: anywhere; /* untrusted strings can be one long word */
+}
+header, main { max-width: 74rem; margin: 0 auto; }
+header { border-bottom: 6px double var(--ink); }
+h1, h2, h3, button, .tag, .stamp, .numbers, .hint, .reliability { font-family: var(--mono); }
+h1 { margin: 0; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .08em; }
+h1 span { color: var(--signal); }
+header p { margin: .25rem 0 .75rem; font-style: italic; }
+h2 { margin: 1.5rem 0 .5rem; font-size: 1rem; text-transform: uppercase; border-bottom: 2px solid var(--ink); }
+h3 { margin: .75rem 0 .25rem; font-size: .8rem; text-transform: uppercase; color: var(--faded); }
+.column { min-width: 0; }
+@media (min-width: 60rem) {
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+}
+label { display: block; margin-bottom: .25rem; }
+textarea {
+  width: 100%; padding: .6rem; resize: vertical; color: inherit; background: var(--slip);
+  border: 2px solid var(--ink); border-radius: 0; font: 1rem var(--mono);
+}
+button {
+  padding: .6rem 1.5rem; cursor: pointer; text-transform: uppercase; font-size: 1rem;
+  color: var(--slip); background: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--signal);
+}
+button[aria-disabled="true"] { cursor: progress; opacity: .6; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.hint { margin: .25rem 0 .75rem; font-size: .8rem; color: var(--faded); }
+#error { color: var(--signal); font-weight: bold; }
+#status:empty, #error:empty { margin: 0; }
+.empty { color: var(--faded); font-style: italic; }
+.rows { margin: 0; padding: 0; list-style: none; }
+.rows > li { margin-bottom: .5rem; padding: .6rem .75rem; background: var(--slip); border-left: 6px solid var(--ink); }
+.rows p { margin: .25rem 0; }
+.tag, .stamp { display: inline-block; margin-left: .5rem; padding: 0 .35rem; font-size: .75rem; text-transform: uppercase; border: 1px solid; }
+.stamp { margin-left: 0; font-weight: bold; }
+.ok { color: var(--ok); }
+.fail { color: var(--signal); }
+.asked { font-size: 1.15rem; }
+.candidates { padding-left: 1.5rem; }
+.candidates li { padding: .2rem .4rem; }
+.candidates .chosen { background: var(--slip); outline: 2px solid var(--signal); }
+.numbers { display: block; font-size: .8rem; color: var(--faded); }
+.reliability { font-size: .8rem; }
+meter { width: 8rem; vertical-align: middle; }
+pre { margin: 0; padding: .6rem; max-height: 14rem; overflow: auto; white-space: pre-wrap; background: var(--slip); border: 1px dashed var(--ink); font: .9rem var(--mono); }
+summary { cursor: pointer; }
