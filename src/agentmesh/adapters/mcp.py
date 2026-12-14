@@ -14,6 +14,7 @@ from agentmesh.registry import (
     MAX_DESCRIPTION,
     MAX_NAME,
     MAX_RESULT,
+    MAX_TOOLS,
     CallResult,
     Entry,
     RegistrationError,
@@ -63,10 +64,12 @@ async def list_tools(url: str) -> list[tuple[str, str, str]]:
                     page = await client.list_tools(cursor=cursor)
                     tools += page.tools
                     cursor = page.next_cursor
-                    if cursor is None:
+                    if cursor is None or len(tools) > MAX_TOOLS:
                         break
     except Exception as error:  # trust boundary
         raise RegistrationError(f"MCP server at {url!r} failed: {_describe(error)}") from error
+    if len(tools) > MAX_TOOLS:
+        raise RegistrationError(f"MCP server at {url!r} lists over {MAX_TOOLS} tools")
     if info is None or not info.name.strip():
         raise RegistrationError(f"MCP server at {url!r} did not give its name")
 

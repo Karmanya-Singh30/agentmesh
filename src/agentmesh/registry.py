@@ -14,6 +14,9 @@ from google.protobuf import json_format
 ALLOWED_HOSTS = {"localhost", "127.0.0.1", "::1"}
 MAX_DESCRIPTION = 2000
 MAX_NAME = 200
+# shortcut: caps what is stored and embedded, not the download (the SDKs read a whole body first).
+MAX_CARD = 100_000  # characters of card JSON
+MAX_TOOLS = 100  # tools taken from one MCP server
 MAX_RESULT = 20_000  # characters of a reply
 DEADLINE = 30.0  # seconds for one whole call
 
@@ -78,9 +81,13 @@ class Registry:
             raise RegistrationError(f"name over {MAX_NAME} characters")
         if len(description) > MAX_DESCRIPTION:
             raise RegistrationError(f"description over {MAX_DESCRIPTION} characters")
+        if len(card_json) > MAX_CARD:
+            raise RegistrationError(f"card over {MAX_CARD} characters")
         now = datetime.now(timezone.utc).isoformat()
         new = Entry(uuid.uuid4().hex, protocol, name, description, url, card_json, now)
         with self._db:
+            if protocol == "a2a":  # one agent per URL; an MCP URL has one row per tool
+                self._rename(url, name)
             changed = self._db.execute(
                 "INSERT INTO agents VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(name) DO UPDATE SET"
                 " protocol = excluded.protocol, description = excluded.description,"
@@ -91,6 +98,20 @@ class Registry:
         if not changed:
             raise RegistrationError(f"name {name!r} is already registered from a different URL")
         return Entry(*self._db.execute("SELECT * FROM agents WHERE name = ?", (name,)).fetchone())
+
+    def _rename(self, url: str, name: str) -> None:
+        """Give the A2A row at url its new name. The id stays, so its track record does too."""
+        rows = self._db.execute(
+            "SELECT id, name FROM agents WHERE protocol = 'a2a' AND url = ? ORDER BY name = ? DESC, registered_at",
+            (url, name),
+        ).fetchall()
+        for extra, _ in rows[1:]:  # duplicates left by earlier versions
+            self._db.execute("DELETE FROM agents WHERE id = ?", (extra,))
+        if rows and rows[0][1] != name:
+            try:
+                self._db.execute("UPDATE agents SET name = ? WHERE id = ?", (name, rows[0][0]))
+            except sqlite3.IntegrityError:
+                raise RegistrationError(f"name {name!r} is already registered from a different URL") from None
 
     def entries(self) -> list[Entry]:
         rows = self._db.execute("SELECT * FROM agents ORDER BY registered_at, name")
@@ -122,6 +143,15 @@ class Registry:
         taken = {e.name for e in self.entries() if e.url != url}
         if clash := sorted(taken & {name for name, _, _ in tools}):
             raise RegistrationError(f"names already registered from a different URL: {clash}")
+        # Match what the URL already has by tool (card), so a renamed server keeps ids; drop vanished tools.
+        by_card = {card: name for name, _, card in tools}
+        with self._db:
+            for entry in [e for e in self.entries() if e.url == url and e.protocol == "mcp"]:
+                name = by_card.pop(entry.card_json, None)
+                if name is None:
+                    self._db.execute("DELETE FROM agents WHERE id = ?", (entry.id,))
+                elif name != entry.name:
+                    self._db.execute("UPDATE agents SET name = ? WHERE id = ?", (name, entry.id))
         return [self.add("mcp", url, name, description, card) for name, description, card in tools]
 
     async def call(self, entry: Entry, text: str, http: httpx.AsyncClient) -> CallResult:

@@ -8,7 +8,7 @@ from google.protobuf import json_format
 
 from agentmesh.adapters import a2a
 from agentmesh.mocks.a2a_agents import _build, build_sum_agent, build_upper_agent
-from agentmesh.registry import MAX_RESULT, RegistrationError, Registry
+from agentmesh.registry import MAX_CARD, MAX_RESULT, RegistrationError, Registry
 
 UPPER = "http://127.0.0.1:8001/"
 SUM = "http://127.0.0.1:8002/"
@@ -196,3 +196,19 @@ def test_a2a_call_has_an_overall_deadline(registry, monkeypatch):
         assert not result.success and "TimeoutError" in result.text and result.latency_ms < 2000
 
     asyncio.run(run())
+
+
+def test_renamed_agent_keeps_one_row_and_its_id(registry):
+    old = registry.add("a2a", UPPER, "before", "d", "{}")
+    new = registry.add("a2a", UPPER, "after", "d", "{}")
+    assert new.id == old.id and [e.name for e in registry.entries()] == ["after"]
+    registry.add("a2a", SUM, "taken", "d", "{}")
+    with pytest.raises(RegistrationError, match="different URL"):
+        registry.add("a2a", UPPER, "taken", "d", "{}")
+    assert sorted(e.name for e in registry.entries()) == ["after", "taken"]
+
+
+def test_oversized_card_is_refused(registry):
+    with pytest.raises(RegistrationError, match="card over"):
+        registry.add("a2a", UPPER, "big", "d", "x" * (MAX_CARD + 1))
+    assert registry.entries() == []

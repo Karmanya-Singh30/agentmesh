@@ -1,8 +1,10 @@
+from types import SimpleNamespace
 import asyncio
 
 import pytest
 from test_registry import SUM, UPPER, client
 
+from agentmesh import discovery
 from agentmesh.bench.harness import AgentCard, Candidate
 from agentmesh.registry import Registry
 from agentmesh.router import Router
@@ -93,3 +95,11 @@ def test_choice_follows_the_evidence():
     for _ in range(20):
         trust.update("a", False)
     assert sum(trust.choose("q", candidates) == "b" for _ in range(100)) > 90
+
+
+def test_query_cache_is_bounded(monkeypatch):
+    monkeypatch.setattr(discovery, "MAX_QUERIES", 2)
+    ranker = discovery.SemanticRanker([SimpleNamespace(id="a", name="adder", description="adds numbers")])
+    for query in ("one", "two", "three"):
+        ranker.rank(query)
+    assert list(ranker._queries) == ["two", "three"]

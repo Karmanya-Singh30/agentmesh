@@ -8,6 +8,7 @@ import numpy as np
 from fastembed import TextEmbedding
 
 MODEL = "BAAI/bge-small-en-v1.5"
+MAX_QUERIES = 1024  # cached query vectors per ranker; well above the benchmark's 120
 
 
 @cache
@@ -39,7 +40,10 @@ class SemanticRanker:
         if not self.ids:
             return []
         if query not in self._queries:
-            self._queries[query] = _unit(_model().query_embed(query))[0]
+            vector = _unit(_model().query_embed(query))[0]
+            if len(self._queries) >= MAX_QUERIES:
+                del self._queries[next(iter(self._queries))]  # oldest first
+            self._queries[query] = vector
         return list(zip(self.ids, (self.docs @ self._queries[query]).tolist()))
 
 

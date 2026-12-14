@@ -12,7 +12,7 @@ from mcp.server.mcpserver import MCPServer
 
 from agentmesh.adapters import mcp
 from agentmesh.mocks.mcp_server import build_mcp_server
-from agentmesh.registry import RegistrationError, Registry
+from agentmesh.registry import MAX_TOOLS, RegistrationError, Registry
 
 
 @contextlib.contextmanager
@@ -186,3 +186,36 @@ def test_redirect_off_origin_is_not_followed(mock_url, status):
 
             run(check)
     assert hits == []
+
+
+def _server(name: str, *tools: str) -> MCPServer:
+    server = MCPServer(name)
+    for tool in tools:
+        def run(text: str) -> str:
+            return text
+
+        server.add_tool(run, name=tool, description="Echoes.")
+    return server
+
+
+def test_tool_count_is_capped():
+    with serve(_server("many", *(f"t{i}" for i in range(MAX_TOOLS + 1))).streamable_http_app()) as url:
+        with pytest.raises(RegistrationError, match="lists over"):
+            asyncio.run(mcp.list_tools(url + "/mcp"))
+
+
+def test_renamed_server_keeps_ids_and_drops_vanished_tools(tmp_path, monkeypatch):
+    registry = Registry(tmp_path / "mesh.db")
+
+    def listing(server: str, *tools: str):
+        async def list_tools(url):
+            return [(f"{server}.{t}", "Echoes.", f'{{"tool": "{t}", "argument": "text"}}') for t in tools]
+
+        monkeypatch.setattr(mcp, "list_tools", list_tools)
+        return {e.name: e.id for e in asyncio.run(registry.register_mcp("http://127.0.0.1:9/mcp"))}
+
+    before = listing("old", "a", "b")
+    after = listing("new", "a")
+    assert after == {"new.a": before["old.a"]}
+    assert [e.name for e in registry.entries()] == ["new.a"]
+    registry.close()
