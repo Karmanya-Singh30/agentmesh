@@ -1,0 +1,27 @@
+{
+ "steps_per_seed": 1200,
+ "profiles": {
+  "stable":     {"p": 0.9,  "latency_ms": 200},
+  "mediocre":   {"p": 0.6,  "latency_ms": 200},
+  "flaky":      {"p": 0.5,  "latency_ms": 250},
+  "degrading":  {"p": 0.95, "latency_ms": 200, "switch_at": 600, "then_p": 0.2},
+  "recovering": {"p": 0.1,  "latency_ms": 200, "switch_at": 300, "then_p": 0.95},
+  "cold_start": {"p": 0.5,  "latency_ms": 2000, "switch_at": 60, "then_p": 0.95, "then_latency_ms": 200},
+  "slow":       {"p": 0.95, "latency_ms": 1500}
+ },
+ "scenarios": {
+  "clean":      ["stable", "stable", "stable"],
+  "flaky":      ["stable", "flaky", "flaky"],
+  "degrading":  ["degrading", "mediocre", "mediocre"],
+  "recovering": ["recovering", "mediocre", "mediocre"],
+  "cold_start": ["cold_start", "mediocre", "mediocre"],
+  "slow":       ["slow", "stable", "flaky"],
+  "lookalike": {
+    "translation": "stable", "language-detection": "mediocre",
+    "summarization": "stable", "keyword-extraction": "mediocre",
+    "grammar-correction": "stable", "tone-rewriting": "mediocre",
+    "code-review": "stable", "bug-fixing": "mediocre",
+    "meeting-scheduling": "stable", "reminders": "mediocre"
+  }
+ }
+}

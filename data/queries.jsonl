@@ -1,0 +1,120 @@
+{"id": "q001", "capability": "translation", "text": "how do I say 'see you next week' in Japanese?"}
+{"id": "q002", "capability": "translation", "text": "put this paragraph into Spanish for me"}
+{"id": "q003", "capability": "translation", "text": "I need the French version of our returns policy"}
+{"id": "q004", "capability": "translation", "text": "can you turn my German cover letter into English"}
+{"id": "q005", "capability": "translation", "text": "what would this menu read like in Italian"}
+{"id": "q006", "capability": "translation", "text": "my grandma only reads Hindi, make this note readable for her"}
+{"id": "q007", "capability": "translation", "text": "we're launching in Brazil, the landing page copy has to be in Portuguese"}
+{"id": "q008", "capability": "translation", "text": "give me this contract clause in Mandarin"}
+{"id": "q009", "capability": "translation", "text": "rewrite this message in Korean so my landlord gets it"}
+{"id": "q010", "capability": "translation", "text": "English please: 'Je serai en retard ce soir'"}
+{"id": "q011", "capability": "translation", "text": "need subtitles for this clip script in Arabic"}
+{"id": "q012", "capability": "translation", "text": "help me reply to this Dutch email in Dutch, I wrote my answer in English"}
+{"id": "q013", "capability": "language-detection", "text": "what language is this: 'obrigado pela ajuda'?"}
+{"id": "q014", "capability": "language-detection", "text": "a customer sent a message and I have no idea what they're speaking"}
+{"id": "q015", "capability": "language-detection", "text": "is this Norwegian or Danish?"}
+{"id": "q016", "capability": "language-detection", "text": "tell me which tongue these product reviews are in"}
+{"id": "q017", "capability": "language-detection", "text": "got a weird postcard, can you figure out what it's written in"}
+{"id": "q018", "capability": "language-detection", "text": "before routing this ticket I need to know if it's Polish or Czech"}
+{"id": "q019", "capability": "language-detection", "text": "which language am I looking at here"}
+{"id": "q020", "capability": "language-detection", "text": "sort these comments by what language each one uses, just label them"}
+{"id": "q021", "capability": "language-detection", "text": "is the second half of this text still English?"}
+{"id": "q022", "capability": "language-detection", "text": "I can't tell whether this is Urdu or Persian"}
+{"id": "q023", "capability": "language-detection", "text": "what are they writing in? don't translate it, just name it"}
+{"id": "q024", "capability": "language-detection", "text": "name the language of this song lyric"}
+{"id": "q025", "capability": "summarization", "text": "tl;dr this 30 page report"}
+{"id": "q026", "capability": "summarization", "text": "I don't have time to read all this, what's the gist?"}
+{"id": "q027", "capability": "summarization", "text": "boil this article down to a short paragraph"}
+{"id": "q028", "capability": "summarization", "text": "give me a three sentence recap of the meeting transcript"}
+{"id": "q029", "capability": "summarization", "text": "can you shorten this whitepaper so my boss will actually read it"}
+{"id": "q030", "capability": "summarization", "text": "what did this long email thread end up deciding, in a nutshell"}
+{"id": "q031", "capability": "summarization", "text": "condense chapter four into half a page"}
+{"id": "q032", "capability": "summarization", "text": "I need an executive overview of these findings"}
+{"id": "q033", "capability": "summarization", "text": "explain what this terms of service says, briefly"}
+{"id": "q034", "capability": "summarization", "text": "catch me up on this document in a few lines"}
+{"id": "q035", "capability": "summarization", "text": "turn my ten minute talk notes into a one paragraph abstract"}
+{"id": "q036", "capability": "summarization", "text": "quick rundown of the research paper please"}
+{"id": "q037", "capability": "keyword-extraction", "text": "what tags should I put on this blog post?"}
+{"id": "q038", "capability": "keyword-extraction", "text": "list the important terms in this abstract"}
+{"id": "q039", "capability": "keyword-extraction", "text": "I need SEO words from our product page"}
+{"id": "q040", "capability": "keyword-extraction", "text": "pull the names of the main concepts out of this essay"}
+{"id": "q041", "capability": "keyword-extraction", "text": "give me five labels for filing this article"}
+{"id": "q042", "capability": "keyword-extraction", "text": "which phrases keep mattering in these survey answers"}
+{"id": "q043", "capability": "keyword-extraction", "text": "make me an index of the technical terms in chapter two"}
+{"id": "q044", "capability": "keyword-extraction", "text": "hashtags for this announcement, please"}
+{"id": "q045", "capability": "keyword-extraction", "text": "don't summarise it, just the crucial words"}
+{"id": "q046", "capability": "keyword-extraction", "text": "what search terms would someone use to find this paper"}
+{"id": "q047", "capability": "keyword-extraction", "text": "grab the buzzwords from this job ad"}
+{"id": "q048", "capability": "keyword-extraction", "text": "I want a glossary candidate list from this manual"}
+{"id": "q049", "capability": "grammar-correction", "text": "can you check this for typos before I send it"}
+{"id": "q050", "capability": "grammar-correction", "text": "is 'me and him was going' right? fix it"}
+{"id": "q051", "capability": "grammar-correction", "text": "proofread my cover letter"}
+{"id": "q052", "capability": "grammar-correction", "text": "I always mess up commas, clean these up"}
+{"id": "q053", "capability": "grammar-correction", "text": "there are spelling mistakes all over this, sort them out but keep my wording"}
+{"id": "q054", "capability": "grammar-correction", "text": "does this sentence have the correct tense?"}
+{"id": "q055", "capability": "grammar-correction", "text": "their, there, they're... make sure I used the right ones"}
+{"id": "q056", "capability": "grammar-correction", "text": "English isn't my first language, correct any errors in my essay"}
+{"id": "q057", "capability": "grammar-correction", "text": "look over my thesis intro for mistakes"}
+{"id": "q058", "capability": "grammar-correction", "text": "autocorrect wrecked my message, repair it"}
+{"id": "q059", "capability": "grammar-correction", "text": "apostrophes in this flyer look off, can you mend them"}
+{"id": "q060", "capability": "grammar-correction", "text": "just fix what's wrong, don't rephrase anything"}
+{"id": "q061", "capability": "tone-rewriting", "text": "make this email sound less angry"}
+{"id": "q062", "capability": "tone-rewriting", "text": "I wrote this too casually, dress it up for a client"}
+{"id": "q063", "capability": "tone-rewriting", "text": "can you soften my feedback so it doesn't sting"}
+{"id": "q064", "capability": "tone-rewriting", "text": "say the same thing but more confident"}
+{"id": "q065", "capability": "tone-rewriting", "text": "this reads like a robot, warm it up"}
+{"id": "q066", "capability": "tone-rewriting", "text": "turn my blunt reply into something diplomatic"}
+{"id": "q067", "capability": "tone-rewriting", "text": "my boss will see this, make it sound grown-up"}
+{"id": "q068", "capability": "tone-rewriting", "text": "give this product blurb a playful voice"}
+{"id": "q069", "capability": "tone-rewriting", "text": "less stiff please, it's going to friends"}
+{"id": "q070", "capability": "tone-rewriting", "text": "how can I ask for a refund without sounding rude"}
+{"id": "q071", "capability": "tone-rewriting", "text": "rework this so it feels more enthusiastic"}
+{"id": "q072", "capability": "tone-rewriting", "text": "I sound too apologetic here, toughen it"}
+{"id": "q073", "capability": "code-review", "text": "can someone look over my pull request before merge"}
+{"id": "q074", "capability": "code-review", "text": "is this Python function written well?"}
+{"id": "q075", "capability": "code-review", "text": "what would a senior dev say about this class"}
+{"id": "q076", "capability": "code-review", "text": "tell me if my naming and structure are any good"}
+{"id": "q077", "capability": "code-review", "text": "it works, but how could this code be cleaner"}
+{"id": "q078", "capability": "code-review", "text": "second pair of eyes on this diff please"}
+{"id": "q079", "capability": "code-review", "text": "am I following good practices in this React component"}
+{"id": "q080", "capability": "code-review", "text": "rate the readability of my script"}
+{"id": "q081", "capability": "code-review", "text": "any design smells in this module?"}
+{"id": "q082", "capability": "code-review", "text": "I'm a beginner, critique how I wrote this loop"}
+{"id": "q083", "capability": "code-review", "text": "check whether this SQL query is sensibly written"}
+{"id": "q084", "capability": "code-review", "text": "give me comments on my implementation approach"}
+{"id": "q085", "capability": "bug-fixing", "text": "my script keeps crashing with a KeyError, help"}
+{"id": "q086", "capability": "bug-fixing", "text": "why does this return None every time"}
+{"id": "q087", "capability": "bug-fixing", "text": "the app freezes when I click save, what's broken"}
+{"id": "q088", "capability": "bug-fixing", "text": "here's the traceback, get it working again"}
+{"id": "q089", "capability": "bug-fixing", "text": "this test was passing yesterday and now it fails"}
+{"id": "q090", "capability": "bug-fixing", "text": "off by one somewhere in my loop, find it"}
+{"id": "q091", "capability": "bug-fixing", "text": "getting undefined is not a function in the console"}
+{"id": "q092", "capability": "bug-fixing", "text": "the totals come out wrong, track down why"}
+{"id": "q093", "capability": "bug-fixing", "text": "segfault on startup, any idea?"}
+{"id": "q094", "capability": "bug-fixing", "text": "my API call gives a 500 and I can't figure out the cause"}
+{"id": "q095", "capability": "bug-fixing", "text": "stop this memory leak"}
+{"id": "q096", "capability": "bug-fixing", "text": "the code compiles but the output is garbage, repair it"}
+{"id": "q097", "capability": "meeting-scheduling", "text": "find an hour next week when the whole team is free"}
+{"id": "q098", "capability": "meeting-scheduling", "text": "set up a call with Priya and Sam on Thursday"}
+{"id": "q099", "capability": "meeting-scheduling", "text": "book thirty minutes with the design folks"}
+{"id": "q100", "capability": "meeting-scheduling", "text": "when can all five of us actually get together?"}
+{"id": "q101", "capability": "meeting-scheduling", "text": "send everyone an invite for the kickoff"}
+{"id": "q102", "capability": "meeting-scheduling", "text": "move our one-on-one to a slot that suits us both"}
+{"id": "q103", "capability": "meeting-scheduling", "text": "we need to sit down with the vendor, sort out a date"}
+{"id": "q104", "capability": "meeting-scheduling", "text": "arrange interviews with three candidates on Friday"}
+{"id": "q105", "capability": "meeting-scheduling", "text": "can you get a time with Dr. Lee that doesn't clash with my classes"}
+{"id": "q106", "capability": "meeting-scheduling", "text": "plan the retro for sometime after the release, include the testers"}
+{"id": "q107", "capability": "meeting-scheduling", "text": "I want to catch up with Alex, see when we're both open"}
+{"id": "q108", "capability": "meeting-scheduling", "text": "line up a video chat across the London and Delhi offices"}
+{"id": "q109", "capability": "reminders", "text": "don't let me forget to call mum at 6"}
+{"id": "q110", "capability": "reminders", "text": "ping me tomorrow morning about the electricity bill"}
+{"id": "q111", "capability": "reminders", "text": "I need a heads-up two days before the passport expires"}
+{"id": "q112", "capability": "reminders", "text": "buzz me in 20 minutes, the oven's on"}
+{"id": "q113", "capability": "reminders", "text": "every Monday tell me to water the plants"}
+{"id": "q114", "capability": "reminders", "text": "nudge me to submit the form before Friday"}
+{"id": "q115", "capability": "reminders", "text": "can you make sure I remember my medicine tonight"}
+{"id": "q116", "capability": "reminders", "text": "alert me when it's time to leave for the airport"}
+{"id": "q117", "capability": "reminders", "text": "note to self: renew the domain next month, bring it up then"}
+{"id": "q118", "capability": "reminders", "text": "shout at me at noon to stretch"}
+{"id": "q119", "capability": "reminders", "text": "I keep missing rent day, help"}
+{"id": "q120", "capability": "reminders", "text": "bug me later about replying to Jordan"}

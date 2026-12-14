@@ -1,0 +1,184 @@
+{
+ "agents": [
+  {
+   "id": "a01",
+   "capability": "translation",
+   "name": "PolyglotPro",
+   "description": "Translates text from one language into another while keeping the meaning."
+  },
+  {
+   "id": "a02",
+   "capability": "translation",
+   "name": "LinguaBridge",
+   "description": "Converts documents between languages, preserving meaning and tone."
+  },
+  {
+   "id": "a03",
+   "capability": "translation",
+   "name": "WorldWords",
+   "description": "Translation service that renders your text in a different target language."
+  },
+  {
+   "id": "a04",
+   "capability": "language-detection",
+   "name": "TongueSpotter",
+   "description": "Identifies which language a piece of text is written in."
+  },
+  {
+   "id": "a05",
+   "capability": "language-detection",
+   "name": "LangSense",
+   "description": "Detects the language of an input string and reports how confident it is."
+  },
+  {
+   "id": "a06",
+   "capability": "language-detection",
+   "name": "Babelfinder",
+   "description": "Recognises the language used in a text sample."
+  },
+  {
+   "id": "a07",
+   "capability": "summarization",
+   "name": "BriefBot",
+   "description": "Summarises long documents into a short overview."
+  },
+  {
+   "id": "a08",
+   "capability": "summarization",
+   "name": "Condenser",
+   "description": "Produces a concise summary of articles and reports."
+  },
+  {
+   "id": "a09",
+   "capability": "summarization",
+   "name": "TLDRify",
+   "description": "Shrinks lengthy text into a few sentences that capture the main points."
+  },
+  {
+   "id": "a10",
+   "capability": "keyword-extraction",
+   "name": "TagMiner",
+   "description": "Extracts the key terms and phrases from a document."
+  },
+  {
+   "id": "a11",
+   "capability": "keyword-extraction",
+   "name": "PhrasePicker",
+   "description": "Pulls out important keywords from text for indexing."
+  },
+  {
+   "id": "a12",
+   "capability": "keyword-extraction",
+   "name": "TopicTagger",
+   "description": "Produces a list of tags and keywords that describe the main points of a text."
+  },
+  {
+   "id": "a13",
+   "capability": "grammar-correction",
+   "name": "GrammarGuard",
+   "description": "Fixes grammar, spelling and punctuation errors in writing."
+  },
+  {
+   "id": "a14",
+   "capability": "grammar-correction",
+   "name": "ProofPal",
+   "description": "Proofreads text and corrects spelling and grammatical mistakes."
+  },
+  {
+   "id": "a15",
+   "capability": "grammar-correction",
+   "name": "CommaSense",
+   "description": "Corrects punctuation, typos and grammar without changing what you said."
+  },
+  {
+   "id": "a16",
+   "capability": "tone-rewriting",
+   "name": "ToneShift",
+   "description": "Rewrites text in a different tone, such as formal or friendly."
+  },
+  {
+   "id": "a17",
+   "capability": "tone-rewriting",
+   "name": "StyleSmith",
+   "description": "Adjusts the style and voice of writing while keeping the message."
+  },
+  {
+   "id": "a18",
+   "capability": "tone-rewriting",
+   "name": "Rephraser",
+   "description": "Rewords text so that it sounds more polite, casual or professional."
+  },
+  {
+   "id": "a19",
+   "capability": "code-review",
+   "name": "ReviewHound",
+   "description": "Reviews source code and comments on quality and best practices."
+  },
+  {
+   "id": "a20",
+   "capability": "code-review",
+   "name": "PRInspector",
+   "description": "Gives feedback on pull requests, covering style, readability and design."
+  },
+  {
+   "id": "a21",
+   "capability": "code-review",
+   "name": "LintSage",
+   "description": "Critiques code and suggests improvements to its structure."
+  },
+  {
+   "id": "a22",
+   "capability": "bug-fixing",
+   "name": "BugSquasher",
+   "description": "Debugs failing code and proposes a fix for errors."
+  },
+  {
+   "id": "a23",
+   "capability": "bug-fixing",
+   "name": "TraceDoctor",
+   "description": "Diagnoses stack traces and crashes and repairs the faulty code."
+  },
+  {
+   "id": "a24",
+   "capability": "bug-fixing",
+   "name": "PatchPilot",
+   "description": "Finds the cause of a defect in a program and writes a patch."
+  },
+  {
+   "id": "a25",
+   "capability": "meeting-scheduling",
+   "name": "SlotFinder",
+   "description": "Schedules meetings by finding times when attendees are free."
+  },
+  {
+   "id": "a26",
+   "capability": "meeting-scheduling",
+   "name": "CalendarCoordinator",
+   "description": "Books meetings and sends calendar invites to participants."
+  },
+  {
+   "id": "a27",
+   "capability": "meeting-scheduling",
+   "name": "SyncPlanner",
+   "description": "Arranges a meeting time across several people's calendars."
+  },
+  {
+   "id": "a28",
+   "capability": "reminders",
+   "name": "NudgeMe",
+   "description": "Sets reminders that alert you at a chosen time."
+  },
+  {
+   "id": "a29",
+   "capability": "reminders",
+   "name": "PingLater",
+   "description": "Creates personal reminders and notifications for tasks and deadlines."
+  },
+  {
+   "id": "a30",
+   "capability": "reminders",
+   "name": "MemoBell",
+   "description": "Reminds you about things to do at the right time."
+  }
+ ]
+}
