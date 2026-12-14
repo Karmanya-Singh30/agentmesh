@@ -106,7 +106,22 @@ class Registry:
         card_json = json_format.MessageToJson(card)
         return self.add("a2a", base_url, card.name, card.description, card_json)
 
+    async def register_mcp(self, url: str) -> list[Entry]:
+        """List an MCP server's tools and store one entry per one-string-argument tool."""
+        from agentmesh.adapters import mcp
+
+        tools = await mcp.list_tools(url)
+        # Check every name first, so a conflict leaves nothing half registered.
+        taken = {e.name for e in self.entries() if e.url != url}
+        if clash := sorted(taken & {name for name, _, _ in tools}):
+            raise RegistrationError(f"names already registered from a different URL: {clash}")
+        return [self.add("mcp", url, name, description, card) for name, description, card in tools]
+
     async def call(self, entry: Entry, text: str, http: httpx.AsyncClient) -> CallResult:
+        if entry.protocol == "mcp":
+            from agentmesh.adapters import mcp
+
+            return await mcp.call(entry, text)  # the MCP SDK needs its own httpx2 client
         if entry.protocol != "a2a":
             return CallResult(False, f"unsupported protocol: {entry.protocol}", 0.0)
         from agentmesh.adapters import a2a
