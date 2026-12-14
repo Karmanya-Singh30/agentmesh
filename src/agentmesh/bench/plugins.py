@@ -4,6 +4,7 @@ import random
 import re
 
 from ..discovery import SemanticRanker
+from ..trust import TrustAware
 from .harness import stable_hash
 
 _STOPWORDS = frozenset(
@@ -51,4 +52,4 @@ class RandomTopK(TopOne):
 
 RANKERS = {"lexical": LexicalRanker, "semantic": SemanticRanker}
 ROUTING_RANKER = "semantic"  # whose candidates the strategies receive
-STRATEGIES = {"top1": TopOne, "random-top3": RandomTopK}
+STRATEGIES = {"top1": TopOne, "random-top3": RandomTopK, "trust-aware": TrustAware}

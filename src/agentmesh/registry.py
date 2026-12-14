@@ -1,5 +1,6 @@
 """SQLite agent registry. Agents are untrusted: loopback URLs only, no overwrite by name."""
 
+import json
 import sqlite3
 import uuid
 from dataclasses import astuple, dataclass
@@ -60,6 +61,7 @@ class Registry:
                 " name TEXT NOT NULL UNIQUE, description TEXT NOT NULL, url TEXT NOT NULL,"
                 " card_json TEXT NOT NULL, registered_at TEXT NOT NULL)"
             )
+            self._db.execute("CREATE TABLE IF NOT EXISTS traces (seq INTEGER PRIMARY KEY, trace TEXT NOT NULL)")
 
     def close(self) -> None:
         self._db.close()
@@ -88,6 +90,13 @@ class Registry:
     def entries(self) -> list[Entry]:
         rows = self._db.execute("SELECT * FROM agents ORDER BY registered_at, name")
         return [Entry(*row) for row in rows]
+
+    def add_trace(self, trace: dict) -> None:
+        with self._db:
+            self._db.execute("INSERT INTO traces (trace) VALUES (?)", (json.dumps(trace),))
+
+    def traces(self) -> list[dict]:
+        return [json.loads(row[0]) for row in self._db.execute("SELECT trace FROM traces ORDER BY seq")]
 
     async def register(self, base_url: str, http: httpx.AsyncClient) -> Entry:
         """Fetch an A2A agent's card from base_url and store it."""
