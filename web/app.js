@@ -176,39 +176,6 @@ $("motion").addEventListener("click", () => {
   setMotion(on);
 });
 
-// Tendrils reach from the Dispatch button toward a nearby pointer.
-const venom = $("venom").getContext("2d");
-function tendrils(event) {
-  const canvas = venom.canvas;
-  const box = canvas.getBoundingClientRect();
-  canvas.width = box.width;
-  canvas.height = box.height;
-  if (root.dataset.motion !== "on" || !event) return;
-  const x = event.clientX - box.left;
-  const y = event.clientY - box.top;
-  const cx = box.width / 2;
-  const cy = box.height / 2;
-  const half = { x: $("send").offsetWidth / 2, y: $("send").offsetHeight / 2 };
-  if (Math.hypot(x - cx, y - cy) > 190) return;
-  venom.strokeStyle = "#ff7a45";
-  venom.lineCap = "round";
-  for (let i = -3; i <= 3; i++) {
-    const angle = Math.atan2(y - cy, x - cx) + i * 0.28;
-    const sx = cx + Math.cos(angle) * half.x * 0.85;
-    const sy = cy + Math.sin(angle) * half.y * 0.85;
-    const reach = 0.85 - Math.abs(i) * 0.17;
-    const ex = sx + (x - sx) * reach;
-    const ey = sy + (y - sy) * reach;
-    venom.lineWidth = 7 - Math.abs(i) * 1.6;
-    venom.beginPath();
-    venom.moveTo(sx, sy);
-    venom.quadraticCurveTo((sx + ex) / 2 - i * 9, (sy + ey) / 2 + i * 9, ex, ey);
-    venom.stroke();
-  }
-}
-window.addEventListener("pointermove", tendrils);
-window.addEventListener("mesh:motion", () => tendrils());
-
 count();
 loadAgents();
 loadTraces();

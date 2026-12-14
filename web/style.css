@@ -33,8 +33,6 @@ button { font: 600 1rem var(--sans); cursor: pointer; border-radius: 999px; }
 #motion[aria-pressed="true"] { border-color: var(--ok); }
 #send { position: relative; padding: .8rem 2rem; border: 0; background: var(--act); color: #170a04; }
 #send[aria-disabled="true"] { opacity: .6; cursor: progress; }
-.venom { position: relative; display: inline-block; }
-#venom { position: absolute; left: -90px; top: -90px; width: calc(100% + 180px); height: calc(100% + 180px); pointer-events: none; }
 
 .step { min-height: 100vh; display: flex; align-items: center; padding: 5rem 1.5rem 2rem; }
 .panel { width: min(31rem, 100%); margin-left: max(0px, calc(50vw - 39rem)); background: var(--surface); border: 1px solid var(--line);
