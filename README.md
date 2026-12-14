@@ -69,3 +69,5 @@ Mock agents only, synthetic fault profiles, 120 hand-written queries. Not a prod
 ## Licence
 
 [MIT](LICENSE)
+
+The dashboard's 3D view uses three.js 0.187.0, copied into `web/vendor/` with its [MIT licence](web/vendor/three.LICENSE).

@@ -30,7 +30,7 @@ def test_routes_and_trust_boundary(tmp_path):
                 page = await web.get("/")
                 assert page.status_code == 200 and "dispatch board" in page.text
                 assert page.headers["content-security-policy"].startswith("default-src 'self'")
-                for path in ("/app.js", "/style.css"):
+                for path in ("/app.js", "/style.css", "/scene.js", "/vendor/three.module.js", "/vendor/three.core.js"):
                     assert (await web.get(path)).status_code == 200
 
                 for host in ("evil.example", "127.0.0.1.evil.example"):
@@ -54,5 +54,6 @@ def test_routes_and_trust_boundary(tmp_path):
 def test_web_never_parses_untrusted_html():
     from agentmesh.api import WEB_DIR
 
-    script = (WEB_DIR / "app.js").read_text(encoding="utf-8")
-    assert not any(sink in script for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write"))
+    for name in ("app.js", "scene.js"):
+        script = (WEB_DIR / name).read_text(encoding="utf-8")
+        assert not any(sink in script for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write"))

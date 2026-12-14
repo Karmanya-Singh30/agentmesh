@@ -1,43 +1,111 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-motion="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>AgentMesh dispatch board</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+  <script src="scene.js" type="module"></script>
 </head>
 <body>
+  <canvas id="stage" aria-hidden="true"></canvas>
   <header>
-    <h1>AgentMesh <span>dispatch board</span></h1>
-    <p>Local agents, scored by meaning and by track record.</p>
+    <p class="brand">AgentMesh <span>dispatch board</span></p>
+    <nav aria-label="Sections">
+      <a href="#step-1">Watch a decision</a>
+      <a href="#registry">Agents</a>
+      <a href="#scores">Scores</a>
+      <a href="#log">Log</a>
+    </nav>
+    <button type="button" id="motion" aria-pressed="false">Motion: off</button>
   </header>
+
   <main>
-    <div class="column">
-      <section aria-labelledby="dispatch-h">
-        <h2 id="dispatch-h">New task</h2>
-        <form id="form">
-          <label for="task">Describe the task in plain language</label>
-          <textarea id="task" name="task" rows="3" maxlength="1000" required></textarea>
-          <p class="hint"><span id="count">0</span>/1000 &middot; Ctrl+Enter sends</p>
-          <button type="submit" id="send">Dispatch</button>
-        </form>
-        <p id="status" role="status"></p>
-        <p id="error" role="alert"></p>
+    <div id="journey">
+      <section class="step hero" id="step-0" aria-labelledby="hero-h">
+        <div class="panel">
+          <h1 id="hero-h">One task.<br>Many agents.<br><em>Watch it choose.</em></h1>
+          <p class="lede">AgentMesh reads your task, picks one of the agents running on this machine, calls it, and writes down what happened.</p>
+          <form id="form">
+            <label for="task">Describe a task in plain words</label>
+            <textarea id="task" name="task" rows="2" maxlength="1000" required></textarea>
+            <div class="send-row">
+              <span class="venom"><canvas id="venom" aria-hidden="true"></canvas><button type="submit" id="send">Dispatch</button></span>
+              <p class="hint"><span id="count">0</span>/1000 &middot; Ctrl+Enter sends</p>
+            </div>
+          </form>
+          <p id="status" role="status"></p>
+          <p id="error" role="alert"></p>
+          <dl class="stats">
+            <div><dt>agents registered</dt><dd id="stat-agents">–</dd></div>
+            <div><dt>tasks in the log (last 50)</dt><dd id="stat-tasks">–</dd></div>
+            <div><dt>of those succeeded</dt><dd id="stat-ok">–</dd></div>
+          </dl>
+        </div>
       </section>
-      <section aria-labelledby="result-h">
-        <h2 id="result-h">Latest dispatch</h2>
-        <div id="result" aria-live="polite"><p class="empty">Nothing dispatched yet.</p></div>
+
+      <section class="step" id="step-1" aria-labelledby="s1-h">
+        <div class="panel">
+          <p class="num" aria-hidden="true">1</p>
+          <h2 id="s1-h">Every agent is compared with your words</h2>
+          <p>Each description is scored by how close its meaning is to the task. Shapes show the kind: <span class="key a2a">A2A agent</span> <span class="key mcp">MCP tool</span></p>
+          <p id="s1-live" class="live">Dispatch a task to see real scores.</p>
+        </div>
+      </section>
+
+      <section class="step" id="step-2" aria-labelledby="s2-h">
+        <div class="panel">
+          <p class="num" aria-hidden="true">2</p>
+          <h2 id="s2-h">The three closest step forward</h2>
+          <p>Everyone else drops back. Only these three can be called.</p>
+          <ol id="s2-live" class="live"></ol>
+        </div>
+      </section>
+
+      <section class="step" id="step-3" aria-labelledby="s3-h">
+        <div class="panel">
+          <p class="num" aria-hidden="true">3</p>
+          <h2 id="s3-h">Their track record weighs in</h2>
+          <p>Each one's past successes and failures give a random draw, multiplied by its match score. The highest wins. Taller pillar, better record.</p>
+          <ol id="s3-live" class="live"></ol>
+        </div>
+      </section>
+
+      <section class="step" id="step-4" aria-labelledby="result-h">
+        <div class="panel">
+          <p class="num" aria-hidden="true">4</p>
+          <h2 id="result-h">One is called, and the result is kept</h2>
+          <div id="result" aria-live="polite"><p class="empty">Nothing dispatched yet.</p></div>
+        </div>
       </section>
     </div>
-    <div class="column">
-      <section aria-labelledby="agents-h">
+
+    <div class="solid">
+      <section id="registry" aria-labelledby="agents-h">
         <h2 id="agents-h">Registered agents</h2>
-        <ul id="agents" class="rows"></ul>
+        <ul id="agents" class="cards"></ul>
         <p id="agents-note" class="empty">Loading agents.</p>
       </section>
-      <section aria-labelledby="traces-h">
+
+      <section id="scores" aria-labelledby="scores-h">
+        <h2 id="scores-h">The honest score</h2>
+        <p class="lede">In simulation, weighing the track record did <strong>not</strong> beat picking the closest match. It lost in all 7 scenarios.</p>
+        <dl class="stats">
+          <div><dt>right capability, match only</dt><dd>0.79</dd></div>
+          <div><dt>right capability, with track record</dt><dd>0.63–0.65</dd></div>
+          <div><dt>scenarios where it lost</dt><dd>7 of 7</dd></div>
+        </dl>
+        <table>
+          <caption>Task success by scenario, 10 seeds, simulated agent faults. From docs/report.md.</caption>
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Match only</th><th scope="col">With track record</th></tr></thead>
+          <tbody id="score-rows"></tbody>
+        </table>
+      </section>
+
+      <section id="log" aria-labelledby="traces-h">
         <h2 id="traces-h">Task log</h2>
         <ol id="traces" class="rows" reversed></ol>
         <p id="traces-note" class="empty">Loading the log.</p>
