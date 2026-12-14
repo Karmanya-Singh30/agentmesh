@@ -36,6 +36,7 @@ function label(lines) {
   map.colorSpace = THREE.SRGBColorSpace;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthTest: false }));
   sprite.scale.set(3.2, 0.8, 1);
+  sprite.renderOrder = 1; // after the shapes, or a near one paints over the name
   return sprite;
 }
 
@@ -80,8 +81,8 @@ function rebuild() {
     const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
       new THREE.LineBasicMaterial({ color, transparent: true }));
     const pillar = new THREE.Mesh(pillarShape, material(color));
-    // shortcut: names drawn for 30 agents plus the shortlist; beyond that shapes only.
-    name.visible = i < 30 || rank >= 0;
+    // shortcut: past 12 agents names overlap, so only the shortlist is named; the cards below list everyone.
+    name.visible = agents.length <= 12 || rank >= 0;
     mesh.add(body, name, line, pillar);
     return { agent, rank, candidate, chosen: agent.id === trace?.agent_id, body, name, line, pillar };
   });
