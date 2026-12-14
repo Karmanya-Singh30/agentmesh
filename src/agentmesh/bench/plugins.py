@@ -3,6 +3,7 @@
 import random
 import re
 
+from ..discovery import SemanticRanker
 from .harness import stable_hash
 
 _STOPWORDS = frozenset(
@@ -48,6 +49,6 @@ class RandomTopK(TopOne):
         return self.rng.choice(candidates[: self.k]).agent.id
 
 
-RANKERS = {"lexical": LexicalRanker}
-ROUTING_RANKER = "lexical"  # whose candidates the strategies receive
+RANKERS = {"lexical": LexicalRanker, "semantic": SemanticRanker}
+ROUTING_RANKER = "semantic"  # whose candidates the strategies receive
 STRATEGIES = {"top1": TopOne, "random-top3": RandomTopK}
