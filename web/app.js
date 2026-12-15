@@ -11,7 +11,28 @@ function el(tag, className, ...children) {
   return node;
 }
 
+// Hosted copy (GitHub Pages): no server, so it replays answers recorded from the real router
+// (scripts/record_replay.py). Free text cannot be ranked there; run the demo locally for that.
+const HOSTED = location.hostname.endsWith(".github.io");
+let replay = null;
+let shown = { agents: null, traces: [] };
+
+async function replayApi(path, options) {
+  replay ??= await (await fetch("replay.json")).json();
+  if (path === "/api/agents") return shown.agents ?? Object.values(replay)[0].before;
+  if (path === "/api/traces") return [...shown.traces];
+  const asked = JSON.parse(options.body).task.trim().toLowerCase().replace(/[.!?]+$/, "");
+  const run = replay[asked];
+  if (!run) {
+    throw new Error("This hosted copy only replays the six recorded example tasks. Run the demo locally to type anything.");
+  }
+  const trace = { ...run.trace, timestamp: new Date().toISOString() };
+  shown = { agents: run.after, traces: [...shown.traces, trace] };
+  return trace;
+}
+
 async function api(path, options) {
+  if (HOSTED) return replayApi(path, options);
   let response;
   try {
     response = await fetch(path, options);
@@ -176,6 +197,7 @@ $("motion").addEventListener("click", () => {
   setMotion(on);
 });
 
+$("hosted").hidden = !HOSTED;
 count();
 loadAgents();
 loadTraces();

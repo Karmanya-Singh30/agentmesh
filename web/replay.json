@@ -1,0 +1,596 @@
+{
+ "make this sentence uppercase": {
+  "trace": {
+   "task": "make this sentence uppercase",
+   "candidates": [
+    {
+     "agent_id": "5b52ab4ee564443d86165d789b1931fe",
+     "name": "upper-agent",
+     "score": 0.7615374326705933,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "3cab261437774399bdc89ed8088f6439",
+     "name": "mock-mcp.reverse",
+     "score": 0.6083717346191406,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "79b1a046915040e5a85f30dc0275e0a6",
+     "name": "mock-mcp.word_count",
+     "score": 0.5738650560379028,
+     "reliability": 0.5
+    }
+   ],
+   "agent_id": "5b52ab4ee564443d86165d789b1931fe",
+   "agent_name": "upper-agent",
+   "success": true,
+   "reply": "MAKE THIS SENTENCE UPPERCASE",
+   "latency_ms": 6.098599999972976,
+   "timestamp": "2026-12-15T08:14:51.669279+00:00"
+  },
+  "before": [
+   {
+    "id": "5b52ab4ee564443d86165d789b1931fe",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "6ed8a066ab0a4d199e0be727e2d3ed77",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "79b1a046915040e5a85f30dc0275e0a6",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "3cab261437774399bdc89ed8088f6439",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ],
+  "after": [
+   {
+    "id": "5b52ab4ee564443d86165d789b1931fe",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.6666666666666666
+   },
+   {
+    "id": "6ed8a066ab0a4d199e0be727e2d3ed77",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "79b1a046915040e5a85f30dc0275e0a6",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "3cab261437774399bdc89ed8088f6439",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ]
+ },
+ "add up 4, 9 and 12": {
+  "trace": {
+   "task": "add up 4, 9 and 12",
+   "candidates": [
+    {
+     "agent_id": "6ffbe9e78e564085a1b9ff93eeda8964",
+     "name": "sum-agent",
+     "score": 0.7192782163619995,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "e1b9ee5046a3403eb1bd503b05a59db5",
+     "name": "mock-mcp.word_count",
+     "score": 0.6088106632232666,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "d73687bc8def4f2c856f3e1548c15997",
+     "name": "mock-mcp.reverse",
+     "score": 0.5380731225013733,
+     "reliability": 0.5
+    }
+   ],
+   "agent_id": "6ffbe9e78e564085a1b9ff93eeda8964",
+   "agent_name": "sum-agent",
+   "success": true,
+   "reply": "25",
+   "latency_ms": 6.391500000063388,
+   "timestamp": "2026-12-15T08:14:52.174374+00:00"
+  },
+  "before": [
+   {
+    "id": "37faa7512ff547b2be192f4a3ff29265",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "6ffbe9e78e564085a1b9ff93eeda8964",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "e1b9ee5046a3403eb1bd503b05a59db5",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "d73687bc8def4f2c856f3e1548c15997",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ],
+  "after": [
+   {
+    "id": "37faa7512ff547b2be192f4a3ff29265",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "6ffbe9e78e564085a1b9ff93eeda8964",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.6666666666666666
+   },
+   {
+    "id": "e1b9ee5046a3403eb1bd503b05a59db5",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "d73687bc8def4f2c856f3e1548c15997",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ]
+ },
+ "4 9 12": {
+  "trace": {
+   "task": "4 9 12",
+   "candidates": [
+    {
+     "agent_id": "af03f6f7111c4723a1b4add2c80cb326",
+     "name": "sum-agent",
+     "score": 0.5612714886665344,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "ac5e5193bf13455ca321db973128fd66",
+     "name": "mock-mcp.word_count",
+     "score": 0.5426676273345947,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "8ed0bf23b14f4d458aec3127c8ef2a30",
+     "name": "mock-mcp.reverse",
+     "score": 0.5085911154747009,
+     "reliability": 0.5
+    }
+   ],
+   "agent_id": "af03f6f7111c4723a1b4add2c80cb326",
+   "agent_name": "sum-agent",
+   "success": true,
+   "reply": "25",
+   "latency_ms": 4.584299999919494,
+   "timestamp": "2026-12-15T08:14:52.605933+00:00"
+  },
+  "before": [
+   {
+    "id": "7ae6405b9b2940c2a5fa43f877987adc",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "af03f6f7111c4723a1b4add2c80cb326",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "ac5e5193bf13455ca321db973128fd66",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "8ed0bf23b14f4d458aec3127c8ef2a30",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ],
+  "after": [
+   {
+    "id": "7ae6405b9b2940c2a5fa43f877987adc",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "af03f6f7111c4723a1b4add2c80cb326",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.6666666666666666
+   },
+   {
+    "id": "ac5e5193bf13455ca321db973128fd66",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "8ed0bf23b14f4d458aec3127c8ef2a30",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ]
+ },
+ "what is 4 plus 9 plus 12": {
+  "trace": {
+   "task": "what is 4 plus 9 plus 12",
+   "candidates": [
+    {
+     "agent_id": "41f52cb205be446d95a0deed51d9efa9",
+     "name": "sum-agent",
+     "score": 0.6177079677581787,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "aa021dddf77040e1a7198a87074efe42",
+     "name": "mock-mcp.word_count",
+     "score": 0.5169219970703125,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "f6da872f3e534f96bd4132dc4137c7a1",
+     "name": "upper-agent",
+     "score": 0.48659735918045044,
+     "reliability": 0.5
+    }
+   ],
+   "agent_id": "41f52cb205be446d95a0deed51d9efa9",
+   "agent_name": "sum-agent",
+   "success": true,
+   "reply": "25",
+   "latency_ms": 5.938799999967159,
+   "timestamp": "2026-12-15T08:14:53.040869+00:00"
+  },
+  "before": [
+   {
+    "id": "f6da872f3e534f96bd4132dc4137c7a1",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "41f52cb205be446d95a0deed51d9efa9",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "aa021dddf77040e1a7198a87074efe42",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "ff5ed8aa53f94b299413ffc8dbbc524d",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ],
+  "after": [
+   {
+    "id": "f6da872f3e534f96bd4132dc4137c7a1",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "41f52cb205be446d95a0deed51d9efa9",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.6666666666666666
+   },
+   {
+    "id": "aa021dddf77040e1a7198a87074efe42",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "ff5ed8aa53f94b299413ffc8dbbc524d",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ]
+ },
+ "count the words in this sentence": {
+  "trace": {
+   "task": "count the words in this sentence",
+   "candidates": [
+    {
+     "agent_id": "ae6fee8964a548f3ba02f2000a9477ca",
+     "name": "mock-mcp.word_count",
+     "score": 0.7412275075912476,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "68bac3ea18864ba28fd38c4825ca6668",
+     "name": "sum-agent",
+     "score": 0.5737193822860718,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "578881ac2f484ab1b89961256beaa543",
+     "name": "mock-mcp.reverse",
+     "score": 0.5457821488380432,
+     "reliability": 0.5
+    }
+   ],
+   "agent_id": "ae6fee8964a548f3ba02f2000a9477ca",
+   "agent_name": "mock-mcp.word_count",
+   "success": true,
+   "reply": "6",
+   "latency_ms": 71.7275999999174,
+   "timestamp": "2026-12-15T08:14:53.548504+00:00"
+  },
+  "before": [
+   {
+    "id": "5dd1910d4d3247a68f014d5cfa71a07a",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "68bac3ea18864ba28fd38c4825ca6668",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "ae6fee8964a548f3ba02f2000a9477ca",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "578881ac2f484ab1b89961256beaa543",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ],
+  "after": [
+   {
+    "id": "5dd1910d4d3247a68f014d5cfa71a07a",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "68bac3ea18864ba28fd38c4825ca6668",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "ae6fee8964a548f3ba02f2000a9477ca",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.6666666666666666
+   },
+   {
+    "id": "578881ac2f484ab1b89961256beaa543",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ]
+ },
+ "reverse the word stressed": {
+  "trace": {
+   "task": "reverse the word stressed",
+   "candidates": [
+    {
+     "agent_id": "5a4b0ae9088343ec8ab2be615a66a1b0",
+     "name": "mock-mcp.reverse",
+     "score": 0.6587059497833252,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "52bdf60c07744d80a43d902884025e65",
+     "name": "mock-mcp.word_count",
+     "score": 0.5821709632873535,
+     "reliability": 0.5
+    },
+    {
+     "agent_id": "1809f1a1ef6e490ebcf9e0f45e5f3d8a",
+     "name": "upper-agent",
+     "score": 0.5699414014816284,
+     "reliability": 0.5
+    }
+   ],
+   "agent_id": "5a4b0ae9088343ec8ab2be615a66a1b0",
+   "agent_name": "mock-mcp.reverse",
+   "success": true,
+   "reply": "desserts drow eht esrever",
+   "latency_ms": 11.502000000064072,
+   "timestamp": "2026-12-15T08:14:54.044159+00:00"
+  },
+  "before": [
+   {
+    "id": "1809f1a1ef6e490ebcf9e0f45e5f3d8a",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "b3496ea9c3bc444ea53dda95e1af8c47",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "52bdf60c07744d80a43d902884025e65",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "5a4b0ae9088343ec8ab2be615a66a1b0",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   }
+  ],
+  "after": [
+   {
+    "id": "1809f1a1ef6e490ebcf9e0f45e5f3d8a",
+    "protocol": "a2a",
+    "name": "upper-agent",
+    "description": "Returns the input text in upper case.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "b3496ea9c3bc444ea53dda95e1af8c47",
+    "protocol": "a2a",
+    "name": "sum-agent",
+    "description": "Adds up numbers such as 2 5 8.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "52bdf60c07744d80a43d902884025e65",
+    "protocol": "mcp",
+    "name": "mock-mcp.word_count",
+    "description": "Count whitespace-separated words.",
+    "url": "(local mock)",
+    "reliability": 0.5
+   },
+   {
+    "id": "5a4b0ae9088343ec8ab2be615a66a1b0",
+    "protocol": "mcp",
+    "name": "mock-mcp.reverse",
+    "description": "Reverse the characters of the text.",
+    "url": "(local mock)",
+    "reliability": 0.6666666666666666
+   }
+  ]
+ }
+}
