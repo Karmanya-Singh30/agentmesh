@@ -62,10 +62,10 @@ function detail(trace) {
     const chosen = c.agent_id === trace.agent_id;
     return el("li", chosen ? "chosen" : "",
       el("strong", "", c.name), chosen ? el("span", "tag", "chosen") : "",
-      el("span", "numbers", `match ${c.score.toFixed(3)} · reliability then ${percent(c.reliability)}`));
+      el("span", "numbers", `match ${c.score.toFixed(3)}, reliability then ${percent(c.reliability)}`));
   });
   return el("div", "",
-    el("p", "", outcome(trace), ` ${trace.agent_name} · ${Math.round(trace.latency_ms)} ms`),
+    el("p", "", outcome(trace), ` ${trace.agent_name}, ${Math.round(trace.latency_ms)} ms`),
     el("h3", "", "Candidates, best match first"),
     el("ol", "candidates", ...candidates),
     el("h3", "", trace.success ? "Reply" : "Error from agent"),
@@ -88,7 +88,7 @@ function showTrace(trace) {
   $("result").replaceChildren(el("p", "asked", trace.task), detail(trace));
   $("s1-live").textContent = `Task: ${trace.task}`;
   const rows = (text) => trace.candidates.map((c) =>
-    el("li", c.agent_id === trace.agent_id ? "chosen" : "", `${c.name} · ${text(c)}`));
+    el("li", c.agent_id === trace.agent_id ? "chosen" : "", `${c.name}: ${text(c)}`));
   $("s2-live").replaceChildren(...rows((c) => `match ${c.score.toFixed(3)}`));
   $("s3-live").replaceChildren(...rows((c) => `match ${c.score.toFixed(3)}, record ${percent(c.reliability)}`));
   publish();

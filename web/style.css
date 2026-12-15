@@ -22,7 +22,7 @@ a { color: var(--text); }
 
 header { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center;
   padding: .7rem 1.5rem; background: var(--deep); border-bottom: 1px solid var(--line); }
-.brand { margin: 0; font: italic 700 1.25rem var(--serif); }
+.brand { margin: 0; font: 700 1.25rem var(--serif); }
 .brand span { font: 400 .8rem var(--mono); color: var(--muted); }
 nav { display: flex; gap: 1.25rem; margin-left: auto; flex-wrap: wrap; }
 nav a { text-decoration: none; padding: .4rem 0; }
@@ -39,11 +39,9 @@ button { font: 600 1rem var(--sans); cursor: pointer; border-radius: 999px; }
   border-radius: 18px; padding: 1.75rem; box-shadow: 0 24px 60px #0007; }
 .hero .panel { background: none; border: 0; box-shadow: none; padding: 0; }
 h1 { font: 400 clamp(2.6rem, 6vw, 4.6rem)/1.02 var(--serif); margin: 0 0 1rem; letter-spacing: -.02em; }
-h1 em { color: var(--act); }
-h2 { font: italic 400 clamp(1.7rem, 3vw, 2.4rem)/1.15 var(--serif); margin: 0 0 .75rem; }
+h2 { font: 400 clamp(1.7rem, 3vw, 2.4rem)/1.15 var(--serif); margin: 0 0 .75rem; }
 h3 { font-size: .95rem; margin: 1rem 0 .35rem; }
 .lede { font-size: 1.12rem; color: var(--muted); max-width: 34rem; }
-.num { margin: 0; font: 400 3.5rem/1 var(--serif); color: var(--act); }
 label { display: block; font-weight: 600; margin-bottom: .35rem; }
 label + .hint { margin: 0 0 .5rem; }
 code { font-family: var(--mono); color: var(--text); white-space: nowrap; }

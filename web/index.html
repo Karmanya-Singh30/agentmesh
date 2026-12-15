@@ -27,7 +27,7 @@
     <div id="journey">
       <section class="step hero" id="step-0" aria-labelledby="hero-h">
         <div class="panel">
-          <h1 id="hero-h">One task.<br>Many agents.<br><em>Watch it choose.</em></h1>
+          <h1 id="hero-h">Watch the router pick an agent for your task</h1>
           <p class="lede">AgentMesh reads your task, picks one of the agents running on this machine, calls it, and writes down what happened.</p>
           <form id="form">
             <label for="task">Describe a task in plain words</label>
@@ -35,10 +35,10 @@
             <textarea id="task" name="task" rows="2" maxlength="1000" required></textarea>
             <div class="send-row">
               <button type="submit" id="send">Dispatch</button>
-              <p class="hint"><span id="count">0</span>/1000 &middot; Ctrl+Enter sends</p>
+              <p class="hint"><span id="count">0</span>/1000. Ctrl+Enter sends.</p>
             </div>
           </form>
-          <p class="hint" id="hosted" hidden>Hosted copy: no server runs here. It replays answers the real router gave to six example tasks (the two above, <code>4 9 12</code>, <code>what is 4 plus 9 plus 12</code>, <code>count the words in this sentence</code>, <code>reverse the word stressed</code>). To type anything, run the demo locally.</p>
+          <p class="hint" id="hosted" hidden>Hosted copy: no server runs here. It replays answers the router gave to six example tasks (the two above, <code>4 9 12</code>, <code>what is 4 plus 9 plus 12</code>, <code>count the words in this sentence</code>, <code>reverse the word stressed</code>). To type anything, run the demo locally.</p>
           <p id="status" role="status"></p>
           <p id="error" role="alert"></p>
           <dl class="stats">
@@ -51,34 +51,30 @@
 
       <section class="step" id="step-1" aria-labelledby="s1-h">
         <div class="panel">
-          <p class="num" aria-hidden="true">1</p>
           <h2 id="s1-h">Every agent is compared with your words</h2>
           <p>Each description is scored by how close its meaning is to the task. Shapes show the kind: <span class="key a2a">A2A agent</span> <span class="key mcp">MCP tool</span></p>
-          <p id="s1-live" class="live">Dispatch a task to see real scores.</p>
+          <p id="s1-live" class="live">Dispatch a task to see its scores.</p>
         </div>
       </section>
 
       <section class="step" id="step-2" aria-labelledby="s2-h">
         <div class="panel">
-          <p class="num" aria-hidden="true">2</p>
           <h2 id="s2-h">The three closest step forward</h2>
           <p>Everyone else drops back. Only these three can be called.</p>
-          <ol id="s2-live" class="live"><li class="empty">Dispatch a task to see its real shortlist.</li></ol>
+          <ol id="s2-live" class="live"><li class="empty">Dispatch a task to see its shortlist.</li></ol>
         </div>
       </section>
 
       <section class="step" id="step-3" aria-labelledby="s3-h">
         <div class="panel">
-          <p class="num" aria-hidden="true">3</p>
           <h2 id="s3-h">Their track record is shown</h2>
           <p>Taller pillar, better record. The record does not pick the winner: the closest match does, because that did better in the benchmark below.</p>
-          <ol id="s3-live" class="live"><li class="empty">Dispatch a task to see their real records.</li></ol>
+          <ol id="s3-live" class="live"><li class="empty">Dispatch a task to see their records.</li></ol>
         </div>
       </section>
 
       <section class="step" id="step-4" aria-labelledby="result-h">
         <div class="panel">
-          <p class="num" aria-hidden="true">4</p>
           <h2 id="result-h">One is called, and the result is kept</h2>
           <div id="result" aria-live="polite"><p class="empty">Nothing dispatched yet.</p></div>
         </div>
