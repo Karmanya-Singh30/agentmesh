@@ -1,0 +1,64 @@
+{
+  "schema": "known-errors/0.1",
+  "package": "agentmesh",
+  "import_names": [
+    "agentmesh"
+  ],
+  "publisher": {
+    "name": "Karmanya-Singh30",
+    "affiliation": "author of AgentMesh"
+  },
+  "license": "MIT",
+  "updated": "2026-12-30",
+  "report": "https://github.com/Karmanya-Singh30/agentmesh/issues",
+  "entries": [
+    {
+      "id": "agentmesh-name-registered-from-other-url",
+      "kind": "usage-error",
+      "symbols": [
+        "agentmesh.registry.Registry.add",
+        "agentmesh.registry.Registry.register"
+      ],
+      "signatures": [
+        {
+          "error_type": "RegistrationError",
+          "contains": [
+            "is already registered from a different URL"
+          ]
+        }
+      ],
+      "applies_when": {
+        "package_version": "==0.1.0"
+      },
+      "summary": "Agent names are unique in a registry, and this name already belongs to a different URL.",
+      "fixes": [
+        {
+          "text": "If it is the same agent, register it with exactly the URL used the first time. The URL is compared as text, so localhost and 127.0.0.1 count as different, and so does a trailing slash.",
+          "before": "registry.add(\"a2a\", \"http://localhost:9001\", \"echo\", ...)",
+          "after": "registry.add(\"a2a\", \"http://127.0.0.1:9001\", \"echo\", ...)",
+          "origin": "publisher-tested"
+        },
+        {
+          "text": "If it is a different agent, give its card a name the registry does not already hold, then register it again.",
+          "origin": "publisher-tested"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Karmanya-Singh30/agentmesh/blob/476853d/src/agentmesh/registry.py#L75-L100",
+          "section": "Registry.add"
+        }
+      ],
+      "tested": {
+        "date": "2026-12-30",
+        "fails_on": [
+          "agentmesh 0.1.0, Python 3.12"
+        ],
+        "works_on": [],
+        "fix_ran_on": [
+          "agentmesh 0.1.0, Python 3.12"
+        ]
+      }
+    }
+  ]
+}

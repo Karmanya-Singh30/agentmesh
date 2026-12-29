@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- GitHub Pages sends no custom headers, so the policy is set here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.otari.ai https://eu.api.otari.ai https://openrouter.ai https://generativelanguage.googleapis.com https://api.groq.com https://api.openai.com https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentMesh known errors (first-party)</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>AgentMesh known errors</h1>
+  <p><strong>First-party list, published by the author of <a href="https://github.com/Karmanya-Singh30/agentmesh">AgentMesh</a>.</strong></p>
+  <p>This is not the <code>agentmesh</code> package on PyPI, which is a different project with the same name.</p>
+  <p class="muted">The data is in <a href="known-errors.json">known-errors.json</a> (format <code>known-errors/0.1</code>, a proposal).</p>
+  <div id="entries"><p>Loading the entries…</p></div>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask about an AgentMesh error</h2>
+    <p>The assistant answers from the published entries on this page.</p>
+    <p class="assistant-note muted">What you type here goes to the AI provider you choose in the settings below, and it is not cleaned first: leave out secrets, private code and personal details. A custom AI provider address is blocked.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="entries.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

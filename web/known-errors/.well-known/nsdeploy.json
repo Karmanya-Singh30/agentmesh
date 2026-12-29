@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentmesh_known_errors",
+      "front_man": "agentmesh_errors_assistant",
+      "aliases": [
+        "agentmesh_known_errors",
+        "agentmesh_errors_assistant"
+      ],
+      "url": "agentmesh_known_errors"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

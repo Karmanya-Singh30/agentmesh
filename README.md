@@ -10,7 +10,7 @@
 
 You describe a task in plain words. AgentMesh compares it with the description of every registered agent (A2A agents and MCP tools), calls the closest match, and writes down what happened. A benchmark with simulated agents then asks whether adding a reliability record to the ranking makes the router pick better. On these tests it makes it worse.
 
-**[Live demo (recorded replay)](https://karmanya-singh30.github.io/agentmesh/)** · **[Architecture](docs/architecture.md)** · **[Report](docs/report.md)**
+**[Live demo (recorded replay)](https://karmanya-singh30.github.io/agentmesh/)** · **[Architecture](docs/architecture.md)** · **[Report](docs/report.md)** · **[Known errors](https://karmanya-singh30.github.io/agentmesh/known-errors/)**
 
 [![The dashboard picking an agent for "add up 4, 9 and 12"](docs/images/dashboard-decision.png)](https://karmanya-singh30.github.io/agentmesh/)
 
