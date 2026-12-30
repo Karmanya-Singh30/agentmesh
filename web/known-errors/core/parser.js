@@ -33,10 +33,10 @@ export function cleanMessage(text) {
   return String(text ?? "").split(/\r\n|\r|\n/)[0].slice(0, MAX_LINE)
     // a closing quote stays, so the quoted rule below still sees where the name ends
     .replace(/\b[a-z][a-z0-9+.-]{1,20}:\/\/\S*[^\s'"]/gi, "<link>")
-    .replace(/[\w.+-]{1,64}@[\w-]{1,63}(\.[\w-]{1,63}){1,8}/g, "<email>")
+    .replace(/[\p{L}\p{M}\p{N}_.+-]{1,64}@[\p{L}\p{M}\p{N}_-]{1,63}(\.[\p{L}\p{M}\p{N}_-]{1,63}){1,8}/gu, "<email>")
     .replace(/\b(?:www\.[\w-]+\.\S+|(?:[\w-]{1,63}\.){1,8}(?:com|org|net|io|dev|app|ai|co|in|uk|edu|gov)(?::\d+)?[/?#]\S*)/gi, "<link>")
     .replace(QUOTED, maskQuoted)
-    .replace(/\b(?:sk-|sk_(?:live|test)_|rk_live_|gh[pousr]_|github_pat_|glpat-|xox[abprs]-|AIza)[\w-]{6,}|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/g, "<secret>")
+    .replace(/\b(?:sk-|sk_(?:live|test)_|rk_live_|gh[pousr]_|github_pat_|glpat-|xox[abprs]-|AIza)[\w-]{6,}|\bhf_[A-Za-z0-9]{20,}|\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/g, "<secret>")
     // a path can hold spaces and a person's name, so everything after its start goes.
     // Runs before the two rules below, which stop at the first space
     .replace(/[^\s"'`()<>=]*(?:[\w.~%$}:*-][\\/]|[\\/][\w.~%$*\\]).*$/, "<path>")

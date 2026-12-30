@@ -13,7 +13,7 @@ export function validateRegistry(data) {
   const fail = (where, why) => errors.push(`${where}: ${why}`);
   const text = (v, where, max = 500) => {
     if (typeof v !== "string" || !v || v.length > max) fail(where, `needs text of 1 to ${max} characters`);
-    else if (/<\/?[a-z!][^>]{0,200}>/i.test(v)) fail(where, "HTML is not allowed");
+    else if (/<\/?[a-z!][^>]*>|<[a-z][\w-]*[\s/]+[\w-]+\s*=/i.test(v)) fail(where, "HTML is not allowed");
   };
   const object = (v, where, required, optional = []) => {
     if (!plain(v)) { fail(where, "needs an object"); return false; }
