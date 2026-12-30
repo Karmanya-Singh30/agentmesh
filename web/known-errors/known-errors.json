@@ -9,7 +9,7 @@
     "affiliation": "author of AgentMesh"
   },
   "license": "MIT",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "report": "https://github.com/Karmanya-Singh30/agentmesh/issues",
   "entries": [
     {
@@ -51,6 +51,55 @@
       ],
       "tested": {
         "date": "2026-12-30",
+        "fails_on": [
+          "agentmesh 0.1.0, Python 3.12"
+        ],
+        "works_on": [],
+        "fix_ran_on": [
+          "agentmesh 0.1.0, Python 3.12"
+        ]
+      }
+    },
+    {
+      "id": "agentmesh-mcp-names-registered-from-other-url",
+      "kind": "usage-error",
+      "symbols": [
+        "agentmesh.registry.Registry.register_mcp"
+      ],
+      "signatures": [
+        {
+          "error_type": "RegistrationError",
+          "contains": [
+            "names already registered from a different URL"
+          ]
+        }
+      ],
+      "applies_when": {
+        "package_version": "==0.1.0"
+      },
+      "summary": "MCP tools are stored as server-name.tool-name, and the listed names already belong to a different URL. Nothing from this server was registered.",
+      "fixes": [
+        {
+          "text": "If it is the same server, register it with exactly the URL used the first time. The URL is compared as text, so localhost and 127.0.0.1 count as different.",
+          "before": "await registry.register_mcp(\"http://localhost:8000/mcp\")",
+          "after": "await registry.register_mcp(\"http://127.0.0.1:8000/mcp\")",
+          "origin": "publisher-tested"
+        },
+        {
+          "text": "If it is a different server, give it its own server name so its tool names do not collide, restart it, then register it again.",
+          "before": "MCPServer(\"mock-mcp\")",
+          "after": "MCPServer(\"mock-mcp-2\")",
+          "origin": "publisher-tested"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/Karmanya-Singh30/agentmesh/blob/476853d/src/agentmesh/registry.py#L137-L155",
+          "section": "Registry.register_mcp"
+        }
+      ],
+      "tested": {
+        "date": "2026-12-31",
         "fails_on": [
           "agentmesh 0.1.0, Python 3.12"
         ],
